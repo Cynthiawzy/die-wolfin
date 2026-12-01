@@ -152,7 +152,7 @@ export function ClosetView() {
 
             <motion.button
               {...bubbleReveal(0.16)}
-              onClick={() => viewProduct('moto-jacket')}
+              onClick={() => viewProduct('leather-jacket')}
               data-cursor="hover"
               className="hc-grid-item"
               style={{ ['--hc-ai-mask' as string]: "url('/images/Jackets_ Second Skin, Built to Armour (no subtext).png')" } as CSSProperties}

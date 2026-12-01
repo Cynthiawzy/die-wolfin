@@ -10,11 +10,16 @@ export function CartDrawer() {
     cart,
     cartOpen,
     setCartOpen,
+    cartLoading,
     subtotal,
-    setQty,
+    cartCurrency,
+    setLineQty,
     removeFromCart,
     cartCount,
+    checkout,
   } = useStore()
+
+  const lines = cart?.lines ?? []
 
   return (
     <AnimatePresence>
@@ -50,29 +55,30 @@ export function CartDrawer() {
               </button>
             </div>
 
-            {cart.length === 0 ? (
+            {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-                <p className="font-serif text-xl text-silver">Nothing chosen yet.</p>
-                <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-                  The wardrobe waits behind the doors.
+                <p className="font-serif text-xl text-silver">
+                  {cartLoading ? 'Adding…' : 'Nothing chosen yet.'}
                 </p>
               </div>
             ) : (
               <div className="flex-1 overflow-y-auto px-6 py-4">
                 <ul className="flex flex-col divide-y divide-border">
-                  {cart.map((line) => {
-                    const unit = line.product.salePrice ?? line.product.price
-                    const variant = line.size ?? ''
+                  {lines.map((line) => {
+                    // "Default Title" is Shopify's synthetic variant name for
+                    // a product with no real options (no sizes/colors) —
+                    // showing it to a customer would read as a bug.
+                    const variantLabel =
+                      line.variantTitle && line.variantTitle !== 'Default Title'
+                        ? line.variantTitle
+                        : ''
                     return (
-                      <li
-                        key={`${line.product.id}-${line.size ?? ''}`}
-                        className="flex gap-4 py-5"
-                      >
+                      <li key={line.id} className="flex gap-4 py-5">
                         <div className="h-24 w-20 shrink-0 overflow-hidden bg-charcoal">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={line.product.image || '/placeholder.svg'}
-                            alt={line.product.name}
+                            src={line.image || '/placeholder.svg'}
+                            alt={line.productTitle}
                             className="h-full w-full object-cover"
                           />
                         </div>
@@ -80,23 +86,22 @@ export function CartDrawer() {
                           <div className="flex justify-between gap-2">
                             <div>
                               <p className="font-serif text-base leading-tight text-primary">
-                                {line.product.name}
+                                {line.productTitle}
                               </p>
                               <p className="mt-0.5 text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
-                                {line.product.category}
+                                {line.productType || 'Clothing'}
                               </p>
-                              {variant && (
+                              {variantLabel && (
                                 <p className="mt-0.5 text-[0.65rem] uppercase tracking-[0.2em] text-silver/70">
-                                  {variant}
+                                  {variantLabel}
                                 </p>
                               )}
                             </div>
                             <button
-                              onClick={() =>
-                                removeFromCart(line.product.id, line)
-                              }
-                              aria-label={`Remove ${line.product.name}`}
-                              className="h-fit text-muted-foreground transition-colors hover:text-rose"
+                              onClick={() => removeFromCart(line.id)}
+                              disabled={cartLoading}
+                              aria-label={`Remove ${line.productTitle}`}
+                              className="h-fit text-muted-foreground transition-colors hover:text-rose disabled:opacity-40"
                             >
                               <X className="h-4 w-4" strokeWidth={1.4} />
                             </button>
@@ -104,29 +109,27 @@ export function CartDrawer() {
                           <div className="mt-auto flex items-center justify-between pt-3">
                             <div className="flex items-center border border-border">
                               <button
-                                onClick={() =>
-                                  setQty(line.product.id, line.qty - 1, line)
-                                }
+                                onClick={() => setLineQty(line.id, line.quantity - 1)}
+                                disabled={cartLoading}
                                 aria-label="Decrease quantity"
-                                className="flex h-8 w-8 items-center justify-center text-silver transition-colors hover:text-rose"
+                                className="flex h-8 w-8 items-center justify-center text-silver transition-colors hover:text-rose disabled:opacity-40"
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
                               <span className="w-8 text-center text-sm text-primary">
-                                {line.qty}
+                                {line.quantity}
                               </span>
                               <button
-                                onClick={() =>
-                                  setQty(line.product.id, line.qty + 1, line)
-                                }
+                                onClick={() => setLineQty(line.id, line.quantity + 1)}
+                                disabled={cartLoading}
                                 aria-label="Increase quantity"
-                                className="flex h-8 w-8 items-center justify-center text-silver transition-colors hover:text-rose"
+                                className="flex h-8 w-8 items-center justify-center text-silver transition-colors hover:text-rose disabled:opacity-40"
                               >
                                 <Plus className="h-3 w-3" />
                               </button>
                             </div>
                             <span className="font-sans text-sm text-silver">
-                              {formatPrice(unit * line.qty)}
+                              {formatPrice(line.totalAmount, line.currency)}
                             </span>
                           </div>
                         </div>
@@ -137,17 +140,21 @@ export function CartDrawer() {
               </div>
             )}
 
-            {cart.length > 0 && (
+            {lines.length > 0 && (
               <div className="border-t border-border px-6 py-6">
                 <div className="flex items-center justify-between pb-4">
                   <span className="text-[0.7rem] uppercase tracking-[0.28em] text-muted-foreground">
                     Subtotal · {cartCount} {cartCount === 1 ? 'piece' : 'pieces'}
                   </span>
                   <span className="font-serif text-xl text-primary">
-                    {formatPrice(subtotal)}
+                    {formatPrice(subtotal, cartCurrency)}
                   </span>
                 </div>
-                <button className="group relative w-full overflow-hidden border border-rose/60 bg-rose py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent-foreground transition-colors">
+                <button
+                  onClick={checkout}
+                  disabled={cartLoading || !cart?.checkoutUrl}
+                  className="group relative w-full overflow-hidden border border-rose/60 bg-rose py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent-foreground transition-colors disabled:opacity-60"
+                >
                   <span className="relative z-10">Checkout</span>
                 </button>
                 <p className="mt-3 text-center text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">

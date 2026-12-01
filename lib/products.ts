@@ -1,11 +1,19 @@
 // category is a plain string, not a fixed union: it comes straight from
 // each Shopify product's productType field, which the client sets freely
 // in their own admin — the app has no say over what values exist.
+export type ProductVariant = {
+  id: string
+  size?: string
+  price: number
+  compareAtPrice?: number
+}
+
 export type Product = {
   id: string
   name: string
   category: string
   price: number
+  currency: string
   image: string
   blurb: string
   description?: string
@@ -14,6 +22,15 @@ export type Product = {
   salePrice?: number
   archive?: boolean
   sizes?: string[]
+  variants: ProductVariant[]
+}
+
+// Resolves which Shopify variant a cart mutation should target: the
+// matching size if one was selected, otherwise the product's only/first
+// variant (covers today's no-size products as well as future sized ones).
+export function resolveVariantId(product: Product, size?: string): string | undefined {
+  if (!size) return product.variants[0]?.id
+  return product.variants.find((v) => v.size === size)?.id
 }
 
 export type FilterKey =
@@ -46,6 +63,6 @@ export function getProduct(products: Product[], id: string): Product | undefined
   return products.find((p) => p.id === id)
 }
 
-export function formatPrice(n: number): string {
-  return '$' + n.toLocaleString('en-US')
+export function formatPrice(n: number, currency: string): string {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n)
 }

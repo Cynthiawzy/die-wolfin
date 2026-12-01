@@ -138,14 +138,14 @@ export function ShopView() {
                     {p.salePrice ? (
                       <>
                         <p className="text-sm text-rose">
-                          {formatPrice(p.salePrice)}
+                          {formatPrice(p.salePrice, p.currency)}
                         </p>
                         <p className="text-[0.7rem] text-muted-foreground line-through">
-                          {formatPrice(p.price)}
+                          {formatPrice(p.price, p.currency)}
                         </p>
                       </>
                     ) : (
-                      <p className="text-sm text-silver">{formatPrice(price)}</p>
+                      <p className="text-sm text-silver">{formatPrice(price, p.currency)}</p>
                     )}
                   </div>
                 </div>

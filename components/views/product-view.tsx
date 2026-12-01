@@ -39,9 +39,7 @@ export function ProductView() {
       setShowHint(true)
       return
     }
-    addToCart(product, {
-      size: size ?? undefined,
-    })
+    addToCart(product, size ?? undefined)
   }
 
   return (
@@ -98,15 +96,15 @@ export function ProductView() {
               {product.salePrice ? (
                 <>
                   <span className="text-xl text-rose">
-                    {formatPrice(product.salePrice)}
+                    {formatPrice(product.salePrice, product.currency)}
                   </span>
                   <span className="text-base text-muted-foreground line-through">
-                    {formatPrice(product.price)}
+                    {formatPrice(product.price, product.currency)}
                   </span>
                 </>
               ) : (
                 <span className="text-xl text-silver">
-                  {formatPrice(product.price)}
+                  {formatPrice(product.price, product.currency)}
                 </span>
               )}
             </div>

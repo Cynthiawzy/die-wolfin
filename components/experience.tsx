@@ -9,6 +9,8 @@ import { LandingView } from '@/components/views/landing-view'
 import { ClosetView } from '@/components/views/closet-view'
 import { ShopView } from '@/components/views/shop-view'
 import { ProductView } from '@/components/views/product-view'
+import { ContactView } from '@/components/views/contact-view'
+import { RefundPolicyView } from '@/components/views/refund-policy-view'
 import { SiteFooter } from '@/components/site-footer'
 import type { Product } from '@/lib/products'
 
@@ -26,14 +28,16 @@ function ViewRouter() {
       {view === 'closet' && <ClosetView />}
       {view === 'shop' && <ShopView />}
       {view === 'product' && <ProductView />}
+      {view === 'contact' && <ContactView />}
+      {view === 'refund-policy' && <RefundPolicyView />}
       {view !== 'landing' && <SiteFooter />}
     </main>
   )
 }
 
-export function Experience({ products }: { products: Product[] }) {
+export function Experience({ products, country }: { products: Product[]; country: string }) {
   return (
-    <StoreProvider products={products}>
+    <StoreProvider products={products} country={country}>
       <CustomCursor />
       <SiteNav />
       <ViewRouter />
