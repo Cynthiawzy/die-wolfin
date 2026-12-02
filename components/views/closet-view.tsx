@@ -41,7 +41,7 @@ export function ClosetView() {
             has no background of its own, just the page's noir) reads as a
             continuous surface with no seam. */}
         <motion.img
-          src="/images/hero-angel.jpg"
+          src="/images/hero-angel.webp"
           alt="A dark-winged figure in silhouette against gothic cathedral spires at night"
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: '50% 50%', filter: 'brightness(0.86) saturate(0.85) contrast(1.08)' }}
@@ -93,17 +93,17 @@ export function ClosetView() {
               className="hc-grid-item"
               style={
                 {
-                  ['--hc-ai-mask' as string]: "url('/images/Glossy Corset Tops Fashion Tag (transparent).png')",
+                  ['--hc-ai-mask' as string]: "url('/images/Glossy Corset Tops Fashion Tag (transparent).webp')",
                   ['--hc-item-scale' as string]: 0.75,
                 } as CSSProperties
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Glossy Corset Tops Fashion Tag (transparent).png"
+                src="/images/Glossy Corset Tops Fashion Tag (transparent).webp"
                 alt="Tops"
                 className="hc-ai-bubble"
-                fetchPriority="high"
+                loading="lazy"
               />
               <span
                 aria-hidden="true"
@@ -125,15 +125,15 @@ export function ClosetView() {
               onClick={() => viewProduct('slip-dress')}
               data-cursor="hover"
               className="hc-grid-item"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/One Piece Fashion Sticker (no subtext).png')" } as CSSProperties}
+              style={{ ['--hc-ai-mask' as string]: "url('/images/One Piece Fashion Sticker (no subtext).webp')" } as CSSProperties}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/One Piece Fashion Sticker (no subtext).png"
+                src="/images/One Piece Fashion Sticker (no subtext).webp"
                 alt="One Piece"
                 className="hc-ai-bubble"
                 style={{ transform: 'translateY(13.4px)' }}
-                fetchPriority="high"
+                loading="lazy"
               />
               <span
                 aria-hidden="true"
@@ -155,15 +155,15 @@ export function ClosetView() {
               onClick={() => viewProduct('leather-jacket')}
               data-cursor="hover"
               className="hc-grid-item"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/Jackets_ Second Skin, Built to Armour (no subtext).png')" } as CSSProperties}
+              style={{ ['--hc-ai-mask' as string]: "url('/images/Jackets_ Second Skin, Built to Armour (no subtext).webp')" } as CSSProperties}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Jackets_ Second Skin, Built to Armour (no subtext).png"
+                src="/images/Jackets_ Second Skin, Built to Armour (no subtext).webp"
                 alt="Jackets"
                 className="hc-ai-bubble"
                 style={{ transform: 'translateY(1.7px)' }}
-                fetchPriority="high"
+                loading="lazy"
               />
               <span
                 aria-hidden="true"
@@ -187,17 +187,17 @@ export function ClosetView() {
               className="hc-grid-item"
               style={
                 {
-                  ['--hc-ai-mask' as string]: "url('/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).png')",
+                  ['--hc-ai-mask' as string]: "url('/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).webp')",
                   ['--hc-item-scale' as string]: 0.798,
                 } as CSSProperties
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).png"
+                src="/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).webp"
                 alt="Bottoms"
                 className="hc-ai-bubble"
-                fetchPriority="high"
+                loading="lazy"
               />
               <span
                 aria-hidden="true"
@@ -219,14 +219,14 @@ export function ClosetView() {
               onClick={() => viewProduct('bodysuit')}
               data-cursor="hover"
               className="hc-grid-item hc-grid-item-wide"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/Gothic Fashion Sets Pendant Badge (no subtext).png')" } as CSSProperties}
+              style={{ ['--hc-ai-mask' as string]: "url('/images/Gothic Fashion Sets Pendant Badge (no subtext).webp')" } as CSSProperties}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Gothic Fashion Sets Pendant Badge (no subtext).png"
+                src="/images/Gothic Fashion Sets Pendant Badge (no subtext).webp"
                 alt="Sets"
                 className="hc-ai-bubble"
-                fetchPriority="high"
+                loading="lazy"
               />
               <span
                 aria-hidden="true"

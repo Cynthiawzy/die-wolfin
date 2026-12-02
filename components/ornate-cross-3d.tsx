@@ -60,7 +60,7 @@ type CrossPlanesProps = {
  */
 function CrossPlanes({ speed = 0.25, scale = 1 }: CrossPlanesProps) {
   const group = useRef<THREE.Group>(null)
-  const texture = useLuminanceTexture('/images/ornate-cross.png')
+  const texture = useLuminanceTexture('/images/ornate-cross.webp')
 
   useFrame((_, delta) => {
     if (group.current) group.current.rotation.y += delta * speed

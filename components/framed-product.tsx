@@ -38,7 +38,7 @@ export function FramedProduct({
         />
       </div>
       <img
-        src="/images/gothic-frame.png"
+        src="/images/gothic-frame.webp"
         alt=""
         aria-hidden
         draggable={false}

@@ -18,7 +18,7 @@ const PRODUCTS_QUERY = `
           images(first: 1) {
             edges {
               node {
-                url
+                url(transform: { maxWidth: 1200 })
                 altText
               }
             }
@@ -69,7 +69,7 @@ const CART_FIELDS_FRAGMENT = `
             ... on ProductVariant {
               id
               title
-              image { url altText }
+              image { url(transform: { maxWidth: 200 }) altText }
               product { handle title productType }
             }
           }

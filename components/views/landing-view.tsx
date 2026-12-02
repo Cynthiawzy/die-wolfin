@@ -39,7 +39,7 @@ export function LandingView() {
     >
       {/* Waiting-room backdrop, visible until the doors rise into view */}
       <img
-        src="/images/landing-bg.png"
+        src="/images/landing-bg.webp"
         alt=""
         aria-hidden
         draggable={false}
@@ -88,7 +88,7 @@ export function LandingView() {
         }}
       >
         <img
-          src="/images/doors.png"
+          src="/images/doors.webp"
           alt=""
           draggable={false}
           className="absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-cover"
@@ -130,7 +130,7 @@ export function LandingView() {
         }}
       >
         <img
-          src="/images/doors.png"
+          src="/images/doors.webp"
           alt=""
           draggable={false}
           className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-cover"
