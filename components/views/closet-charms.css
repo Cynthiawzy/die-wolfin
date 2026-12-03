@@ -88,34 +88,6 @@
   border-radius: 24px;
 }
 
-/* same masked-glow technique as the old .hc-charm-ai .hc-pair::before (see
-   below) — a plain rounded-rect glow would spill past these bubbles'
-   irregular speech-bubble silhouette, so it's masked to the bubble's own
-   alpha channel via --hc-ai-mask (set per-button, inline, in closet-view). */
-.hc-grid-item::before {
-  content: '';
-  position: absolute;
-  inset: -10px;
-  z-index: -1;
-  background: color-mix(in srgb, var(--rose) 75%, white);
-  filter: blur(28px);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  will-change: opacity;
-  pointer-events: none;
-  mask-image: var(--hc-ai-mask);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: var(--hc-ai-mask);
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-}
-
-.hc-grid-item:hover::before,
-.hc-grid-item:focus-visible::before {
-  opacity: 0.32;
-}
-
 /* ---- superseded: the hanging-from-chains scatter display ----
    Everything below (from .hc-stage down through .hc-chain/.hc-strand) was
    the previous category display — charms hanging at different chain
@@ -383,12 +355,25 @@
 .hc-bubble.hc-pill { border-radius: 999px; padding: 24px 26px 24px 20px; }
 
 /* Whole pre-rendered bubble graphics (shape + product photo + copy baked
-   into one image) standing in for the usual CSS-built .hc-bubble. */
+   into one image) standing in for the usual CSS-built .hc-bubble.
+   `drop-shadow` (unlike `box-shadow`) traces the image's own alpha
+   channel, so the hover rim below hugs the speech-bubble silhouette for
+   free — no separate masked pseudo-element needed, which sidesteps the
+   mask-image + blur + will-change combination that caused the previous
+   hover glow to stop repainting after its first use. */
 .hc-ai-bubble {
   display: block;
   width: 100%;
   max-width: none;
-  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.52));
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 0 rgba(224, 183, 195, 0));
+  transition: filter 0.4s ease;
+}
+
+.hc-grid-item:hover .hc-ai-bubble,
+.hc-grid-item:focus-visible .hc-ai-bubble {
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 16px rgba(224, 183, 195, 0.9));
 }
 
 /* Real text standing in for a baked-in heading on three of the five bubble
