@@ -99,15 +99,6 @@
   }
 }
 
-/* Custom cursor: hide default only on precise pointers */
-@media (pointer: fine) {
-  body.wolf-cursor,
-  body.wolf-cursor a,
-  body.wolf-cursor button {
-    cursor: none;
-  }
-}
-
 /* Thin luxury scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

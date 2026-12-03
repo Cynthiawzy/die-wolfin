@@ -16,12 +16,12 @@ export function ProductView() {
 
   if (!product) {
     return (
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 py-32 text-center sm:px-8">
-        <p className="font-serif text-2xl text-silver">This piece isn't available.</p>
+      <div className="mx-auto flex max-w-7xl flex-1 flex-col items-center justify-center gap-4 px-5 text-center sm:px-8">
+        <p className="font-serif text-2xl text-silver">Coming Soon</p>
         <button
           onClick={() => navigate('closet')}
           data-cursor="hover"
-          className="mt-2 inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.28em] text-primary transition-colors hover:text-rose"
+          className="mt-6 inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.28em] text-primary transition-colors hover:text-rose"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to the shop

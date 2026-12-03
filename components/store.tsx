@@ -93,17 +93,6 @@ export function StoreProvider({
   const [cartOpen, setCartOpen] = useState(false)
   const timer = useRef<number | null>(null)
 
-  // toggle custom-cursor body class only for fine pointers + motion allowed
-  useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)').matches
-    if (fine && !reducedMotion) {
-      document.body.classList.add('wolf-cursor')
-    } else {
-      document.body.classList.remove('wolf-cursor')
-    }
-    return () => document.body.classList.remove('wolf-cursor')
-  }, [reducedMotion])
-
   // Rehydrate a previously created Shopify cart from its id, once on mount —
   // a page refresh shouldn't lose the customer's bag. An id that no longer
   // resolves (expired/invalid) is simply dropped; the next add-to-cart

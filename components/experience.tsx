@@ -1,7 +1,6 @@
 'use client'
 
 import { StoreProvider, useStore } from '@/components/store'
-import { CustomCursor } from '@/components/custom-cursor'
 import { TransitionCurtain } from '@/components/transition-curtain'
 import { SiteNav } from '@/components/site-nav'
 import { CartDrawer } from '@/components/cart-drawer'
@@ -23,13 +22,15 @@ function ViewRouter() {
   // fade here was racing the curtain's and left a visible stutter as the
   // curtain lifted before the new page had finished fading in.
   return (
-    <main>
-      {view === 'landing' && <LandingView />}
-      {view === 'closet' && <ClosetView />}
-      {view === 'shop' && <ShopView />}
-      {view === 'product' && <ProductView />}
-      {view === 'contact' && <ContactView />}
-      {view === 'refund-policy' && <RefundPolicyView />}
+    <main className="flex min-h-screen flex-col">
+      <div className="flex flex-1 flex-col">
+        {view === 'landing' && <LandingView />}
+        {view === 'closet' && <ClosetView />}
+        {view === 'shop' && <ShopView />}
+        {view === 'product' && <ProductView />}
+        {view === 'contact' && <ContactView />}
+        {view === 'refund-policy' && <RefundPolicyView />}
+      </div>
       {view !== 'landing' && <SiteFooter />}
     </main>
   )
@@ -38,7 +39,6 @@ function ViewRouter() {
 export function Experience({ products, country }: { products: Product[]; country: string }) {
   return (
     <StoreProvider products={products} country={country}>
-      <CustomCursor />
       <SiteNav />
       <ViewRouter />
       <CartDrawer />
