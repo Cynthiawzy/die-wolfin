@@ -33,7 +33,7 @@ export function ContactView() {
 
       <Reveal delay={0.1}>
         <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
-          Questions about an order, a piece, or anything else — write to us
+          Questions about an order, a piece, or anything else. Write to us
           and we&apos;ll get back to you as soon as we can.
         </p>
       </Reveal>
