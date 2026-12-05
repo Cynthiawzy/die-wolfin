@@ -1,11 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { formatPrice } from '@/lib/products'
+
+// Local photo sets for products the client has dedicated carousel shots
+// for, keyed by Shopify handle. Not all products have one — anything
+// absent here just falls back to its single Shopify product image below.
+const PRODUCT_GALLERIES: Record<string, string[]> = {
+  'leather-jacket': [1, 2, 3, 4, 5, 6].map((n) => `/images/leather-jacket-carousel-${n}.webp`),
+}
 
 export function ProductView() {
   const { selectedProductId, navigate, addToCart, getProduct } = useStore()
@@ -13,6 +20,7 @@ export function ProductView() {
 
   const [size, setSize] = useState<string | null>(null)
   const [showHint, setShowHint] = useState(false)
+  const [activeImage, setActiveImage] = useState(0)
 
   if (!product) {
     return (
@@ -33,6 +41,11 @@ export function ProductView() {
   const price = product.salePrice ?? product.price
   const needsSize = !!product.sizes?.length
   const ready = !needsSize || size
+
+  const gallery = PRODUCT_GALLERIES[product.id] ?? [product.image || '/placeholder.svg']
+  const showGalleryNav = gallery.length > 1
+  const nextImage = () => setActiveImage((i) => (i + 1) % gallery.length)
+  const prevImage = () => setActiveImage((i) => (i - 1 + gallery.length) % gallery.length)
 
   const handleAddToCart = () => {
     if (!ready) {
@@ -58,12 +71,54 @@ export function ProductView() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <div className="relative aspect-[3/4] overflow-hidden bg-charcoal lg:sticky lg:top-28">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={product.image || '/placeholder.svg'}
-              alt={product.name}
-              className="h-full w-full object-cover"
-            />
+            <AnimatePresence mode="wait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <motion.img
+                key={activeImage}
+                src={gallery[activeImage]}
+                alt={product.name}
+                className="absolute inset-0 h-full w-full object-cover"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+              />
+            </AnimatePresence>
+
+            {showGalleryNav && (
+              <>
+                <button
+                  onClick={prevImage}
+                  aria-label="Previous image"
+                  data-cursor="hover"
+                  className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={nextImage}
+                  aria-label="Next image"
+                  data-cursor="hover"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+                  {gallery.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveImage(i)}
+                      aria-label={`View image ${i + 1}`}
+                      data-cursor="hover"
+                      className={`h-1.5 rounded-full transition-all ${
+                        i === activeImage ? 'w-5 bg-rose' : 'w-1.5 bg-silver/50'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+
             <div className="absolute left-3 top-3 flex flex-col gap-1">
               {product.sale && (
                 <span className="bg-rose px-2 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-accent-foreground">
