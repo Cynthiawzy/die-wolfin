@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { formatPrice } from '@/lib/products'
@@ -21,6 +21,32 @@ export function ProductView() {
   const [size, setSize] = useState<string | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [activeImage, setActiveImage] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+
+  // Computed before the early return (rules of hooks: the effect below
+  // needs gallery.length regardless of whether `product` exists yet).
+  const gallery = product
+    ? PRODUCT_GALLERIES[product.id] ?? [product.image || '/placeholder.svg']
+    : []
+
+  // Locks background scroll while the lightbox is open, and lets Escape
+  // close it / arrow keys step through the gallery — same as the cart
+  // drawer's full-screen overlay behavior, plus the nav a lightbox needs.
+  useEffect(() => {
+    if (!lightboxOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false)
+      else if (e.key === 'ArrowRight') setActiveImage((i) => (i + 1) % gallery.length)
+      else if (e.key === 'ArrowLeft') setActiveImage((i) => (i - 1 + gallery.length) % gallery.length)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [lightboxOpen, gallery.length])
 
   if (!product) {
     return (
@@ -42,7 +68,6 @@ export function ProductView() {
   const needsSize = !!product.sizes?.length
   const ready = !needsSize || size
 
-  const gallery = PRODUCT_GALLERIES[product.id] ?? [product.image || '/placeholder.svg']
   const showGalleryNav = gallery.length > 1
   const nextImage = () => setActiveImage((i) => (i + 1) % gallery.length)
   const prevImage = () => setActiveImage((i) => (i - 1 + gallery.length) % gallery.length)
@@ -68,7 +93,7 @@ export function ProductView() {
         </button>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
         <Reveal>
           <div className="relative aspect-[3/4] overflow-hidden bg-charcoal lg:sticky lg:top-28">
             <AnimatePresence mode="wait">
@@ -77,7 +102,8 @@ export function ProductView() {
                 key={activeImage}
                 src={gallery[activeImage]}
                 alt={product.name}
-                className="absolute inset-0 h-full w-full object-cover"
+                onClick={() => setLightboxOpen(true)}
+                className="absolute inset-0 h-full w-full cursor-zoom-in object-cover"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -218,6 +244,82 @@ export function ProductView() {
           </Reveal>
         </div>
       </div>
+
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-noir/95 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setLightboxOpen(false)}
+          >
+            <button
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close"
+              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+            >
+              <X className="h-5 w-5" strokeWidth={1.4} />
+            </button>
+
+            <AnimatePresence mode="wait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <motion.img
+                key={activeImage}
+                src={gallery[activeImage]}
+                alt={product.name}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[90vh] max-w-[90vw] cursor-default object-contain"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              />
+            </AnimatePresence>
+
+            {showGalleryNav && (
+              <>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    prevImage()
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    nextImage()
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2"
+                >
+                  {gallery.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveImage(i)}
+                      aria-label={`View image ${i + 1}`}
+                      className={`h-1.5 rounded-full transition-all ${
+                        i === activeImage ? 'w-6 bg-rose' : 'w-1.5 bg-silver/50'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
