@@ -88,7 +88,7 @@ export function ClosetView() {
           <div className="hc-grid">
             <motion.button
               {...bubbleReveal(0)}
-              onClick={() => viewProduct('corset')}
+              onClick={() => viewProduct('corset-coming-soon')}
               data-cursor="hover"
               className="hc-grid-item"
               style={
