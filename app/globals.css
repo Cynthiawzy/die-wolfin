@@ -31,6 +31,7 @@
 
   --font-serif: var(--font-playfair), Didot, 'Times New Roman', serif;
   --font-sans: var(--font-inter), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-wordmark: var(--font-italiana), Didot, 'Times New Roman', serif;
 
   --radius-sm: 2px;
   --radius-md: 3px;

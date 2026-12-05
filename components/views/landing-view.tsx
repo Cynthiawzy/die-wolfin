@@ -175,7 +175,7 @@ export function LandingView() {
           initial={{ opacity: 0, y: 14, letterSpacing: '0.2em' }}
           animate={{ opacity: 1, y: 0, letterSpacing: '0.35em' }}
           transition={{ duration: 1.2, delay: 0.8, ease: doorEase }}
-          className="mb-5 font-serif text-xl font-bold tracking-[0.35em] text-primary sm:text-2xl"
+          className="mb-5 font-wordmark text-2xl tracking-[0.35em] text-primary sm:text-3xl"
         >
           atelier.dollmoire
         </motion.p>

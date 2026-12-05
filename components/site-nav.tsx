@@ -31,7 +31,7 @@ export function SiteNav() {
               className="group flex shrink-0 items-center gap-2"
               aria-label="Return to the doors"
             >
-              <span className="whitespace-nowrap font-serif text-base tracking-[0.06em] text-primary transition-colors group-hover:text-rose sm:text-lg sm:tracking-[0.12em]">
+              <span className="whitespace-nowrap font-wordmark text-lg tracking-[0.06em] text-primary transition-colors group-hover:text-rose sm:text-xl sm:tracking-[0.12em]">
                 atelier.dollmoire
               </span>
             </button>
