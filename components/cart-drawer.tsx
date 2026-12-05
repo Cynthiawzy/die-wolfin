@@ -5,6 +5,13 @@ import { Minus, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { formatPrice } from '@/lib/products'
 
+// Local cart-thumbnail overrides, keyed by Shopify handle — same idea as
+// product-view.tsx's PRODUCT_GALLERIES. Anything absent here just falls
+// back to whatever image Shopify's cart line itself carries below.
+const CART_IMAGE_OVERRIDES: Record<string, string> = {
+  'leather-jacket': '/images/leather-jacket-cart.webp',
+}
+
 export function CartDrawer() {
   const {
     cart,
@@ -77,7 +84,7 @@ export function CartDrawer() {
                         <div className="h-24 w-20 shrink-0 overflow-hidden bg-charcoal">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={line.image || '/placeholder.svg'}
+                            src={CART_IMAGE_OVERRIDES[line.productHandle] || line.image || '/placeholder.svg'}
                             alt={line.productTitle}
                             className="h-full w-full object-cover"
                           />
