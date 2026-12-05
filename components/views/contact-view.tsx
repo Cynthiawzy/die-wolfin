@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 
-const CONTACT_EMAIL = 'peng.anqi2003@gmail.com'
+const CONTACT_EMAIL = 'contact@atelierdollmoire.com'
 
 export function ContactView() {
   const { navigate } = useStore()
