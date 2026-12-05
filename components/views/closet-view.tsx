@@ -41,10 +41,10 @@ export function ClosetView() {
             has no background of its own, just the page's noir) reads as a
             continuous surface with no seam. */}
         <motion.img
-          src="/images/hero-angel.webp"
-          alt="A dark-winged figure in silhouette against gothic cathedral spires at night"
+          src="/images/hero-image-light.webp"
+          alt="Two models in black leather jackets with fur-trimmed hoods, facing away from each other"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: '50% 50%', filter: 'brightness(0.86) saturate(0.85) contrast(1.08)' }}
+          style={{ objectPosition: '50% 15%', filter: 'brightness(0.86) saturate(0.85) contrast(1.08)' }}
           initial={{ scale: 1.12 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}

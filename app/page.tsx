@@ -13,7 +13,7 @@ export default async function Page() {
   // mounts, ~3.3s into the door-opening animation — too late to avoid a
   // visible pop-in. Preloading it from the very first page load gives the
   // browser the whole animation to fetch it in the background instead.
-  preload('/images/hero-angel.webp', { as: 'image' })
+  preload('/images/hero-image-light.webp', { as: 'image' })
 
   return <Experience products={products} country={country} />
 }
