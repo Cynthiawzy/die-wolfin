@@ -68,7 +68,7 @@ export function ProductView() {
         </button>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
         <Reveal>
           <div className="relative aspect-[3/4] overflow-hidden bg-charcoal lg:sticky lg:top-28">
             <AnimatePresence mode="wait">
