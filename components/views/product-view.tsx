@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
@@ -22,6 +22,19 @@ export function ProductView() {
   const [showHint, setShowHint] = useState(false)
   const [activeImage, setActiveImage] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [isFinePointer, setIsFinePointer] = useState(false)
+  const didSwipeRef = useRef(false)
+
+  // Drag-to-swipe is the natural gesture on touch, but on desktop a mouse
+  // drag too easily fires by accident while just trying to click — there,
+  // edge-hover arrows are the better affordance instead.
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const update = () => setIsFinePointer(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
 
   // Computed before the early return (rules of hooks: the effect below
   // needs gallery.length regardless of whether `product` exists yet).
@@ -102,8 +115,39 @@ export function ProductView() {
                 key={activeImage}
                 src={gallery[activeImage]}
                 alt={product.name}
-                onClick={() => setLightboxOpen(true)}
-                className="absolute inset-0 h-full w-full cursor-zoom-in object-cover"
+                onClick={() => {
+                  // A swipe ends with a pointer-up right on the image, which
+                  // would otherwise also fire this click and pop the
+                  // lightbox open right after the user just swiped.
+                  if (didSwipeRef.current) {
+                    didSwipeRef.current = false
+                    return
+                  }
+                  setLightboxOpen(true)
+                }}
+                drag={showGalleryNav && !isFinePointer ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.3}
+                onDragStart={() => {
+                  // Set as soon as the gesture is recognized as a drag (not
+                  // at drag end) — the browser's native click can otherwise
+                  // fire before onDragEnd gets a chance to flag it.
+                  didSwipeRef.current = true
+                }}
+                onDragEnd={(_, info) => {
+                  const SWIPE_THRESHOLD = 60
+                  if (info.offset.x < -SWIPE_THRESHOLD) nextImage()
+                  else if (info.offset.x > SWIPE_THRESHOLD) prevImage()
+                  // Most drags never trigger a click at all — release the
+                  // guard shortly after so it doesn't block some later,
+                  // unrelated click.
+                  setTimeout(() => {
+                    didSwipeRef.current = false
+                  }, 300)
+                }}
+                className={`absolute inset-0 h-full w-full touch-pan-y object-cover ${
+                  showGalleryNav && !isFinePointer ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+                }`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -111,38 +155,59 @@ export function ProductView() {
               />
             </AnimatePresence>
 
-            {showGalleryNav && (
+            {showGalleryNav && isFinePointer && (
               <>
-                <button
-                  onClick={prevImage}
-                  aria-label="Previous image"
-                  data-cursor="hover"
-                  className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                {/* Edge hover zones — arrows stay hidden until the cursor
+                    nears that side, rather than sitting on screen all the
+                    time. A click anywhere in the zone besides the arrow
+                    itself still opens the lightbox, same as the image. */}
+                <div
+                  onClick={() => setLightboxOpen(true)}
+                  className="group/left absolute inset-y-0 left-0 w-12 cursor-zoom-in"
                 >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={nextImage}
-                  aria-label="Next image"
-                  data-cursor="hover"
-                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-noir/60 text-silver backdrop-blur-sm transition-colors hover:bg-noir/85 hover:text-rose"
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      prevImage()
+                    }}
+                    aria-label="Previous image"
+                    className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver/90 opacity-0 transition-opacity duration-200 group-hover/left:opacity-100 hover:text-white"
+                  >
+                    <ChevronLeft className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
+                  </button>
+                </div>
+                <div
+                  onClick={() => setLightboxOpen(true)}
+                  className="group/right absolute inset-y-0 right-0 w-12 cursor-zoom-in"
                 >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-                  {gallery.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActiveImage(i)}
-                      aria-label={`View image ${i + 1}`}
-                      data-cursor="hover"
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === activeImage ? 'w-5 bg-rose' : 'w-1.5 bg-silver/50'
-                      }`}
-                    />
-                  ))}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      nextImage()
+                    }}
+                    aria-label="Next image"
+                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver/90 opacity-0 transition-opacity duration-200 group-hover/right:opacity-100 hover:text-white"
+                  >
+                    <ChevronRight className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
+                  </button>
                 </div>
               </>
+            )}
+
+            {showGalleryNav && (
+              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+                {gallery.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveImage(i)}
+                    aria-label={`View image ${i + 1}`}
+                    data-cursor="hover"
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === activeImage ? 'w-5 bg-rose' : 'w-1.5 bg-silver/50'
+                    }`}
+                  />
+                ))}
+              </div>
             )}
 
             <div className="absolute left-3 top-3 flex flex-col gap-1">
@@ -192,9 +257,22 @@ export function ProductView() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
-              {product.description ?? product.blurb}
-            </p>
+            {product.descriptionHtml ? (
+              // Shopify's plain `description` field has all HTML stripped,
+              // which flattened any paragraphs/bold/bullet lists a client
+              // formats in the admin's rich-text editor. descriptionHtml
+              // keeps that formatting — safe to render directly since it
+              // only ever comes from the client's own Shopify admin, not
+              // third-party input.
+              <div
+                className="mt-6 max-w-md overflow-x-auto text-pretty text-sm leading-relaxed text-silver/80 [&_a]:text-rose [&_a]:underline [&_a]:underline-offset-2 [&_em]:italic [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-primary [&_table]:my-5 [&_table]:w-full [&_table]:min-w-max [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-[0.6rem] [&_th]:uppercase [&_th]:tracking-[0.1em] [&_th]:text-muted-foreground [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
+                dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+              />
+            ) : (
+              <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
+                {product.description ?? product.blurb}
+              </p>
+            )}
           </Reveal>
 
           {needsSize && (
