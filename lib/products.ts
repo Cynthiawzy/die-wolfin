@@ -17,6 +17,7 @@ export type Product = {
   image: string
   blurb: string
   description?: string
+  descriptionHtml?: string
   preorder?: boolean
   sale?: boolean
   salePrice?: number

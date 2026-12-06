@@ -13,6 +13,7 @@ const PRODUCTS_QUERY = `
           handle
           title
           description
+          descriptionHtml
           productType
           tags
           images(first: 1) {
@@ -150,6 +151,7 @@ type ShopifyProductNode = {
   handle: string
   title: string
   description: string
+  descriptionHtml: string
   productType: string
   tags: string[]
   images: { edges: { node: { url: string; altText: string | null } }[] }
@@ -302,6 +304,7 @@ function mapProduct(node: ShopifyProductNode): Product {
     image,
     blurb: toBlurb(description),
     description,
+    descriptionHtml: node.descriptionHtml || undefined,
     preorder: tags.includes('preorder'),
     archive: tags.includes('archive'),
     sizes: sizes.length > 0 ? sizes : undefined,
