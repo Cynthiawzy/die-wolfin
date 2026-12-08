@@ -27,7 +27,7 @@ export function SiteFooter() {
           <CountrySelect />
         </div>
         <p className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
-          © MMXXVI atelier.dollmoire. All rights reserved.
+          ©2026 atelier.dollmoire
         </p>
       </div>
     </footer>
