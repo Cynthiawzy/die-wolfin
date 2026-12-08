@@ -64,6 +64,13 @@ export function getProduct(products: Product[], id: string): Product | undefined
   return products.find((p) => p.id === id)
 }
 
+// narrowSymbol drops the disambiguating country prefix Intl otherwise adds
+// for currencies that share the $ glyph (CA$, A$, etc.) — client wants a
+// plain $ regardless of which country's dollar it is.
 export function formatPrice(n: number, currency: string): string {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n)
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    currencyDisplay: 'narrowSymbol',
+  }).format(n)
 }
