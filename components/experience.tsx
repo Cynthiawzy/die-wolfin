@@ -22,7 +22,7 @@ function ViewRouter() {
   // fade here was racing the curtain's and left a visible stutter as the
   // curtain lifted before the new page had finished fading in.
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-dvh flex-col">
       <div className="flex flex-1 flex-col">
         {view === 'landing' && <LandingView />}
         {view === 'closet' && <ClosetView />}
