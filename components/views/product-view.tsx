@@ -265,7 +265,7 @@ export function ProductView() {
               // only ever comes from the client's own Shopify admin, not
               // third-party input.
               <div
-                className="mt-6 max-w-md overflow-x-auto text-pretty text-sm leading-relaxed text-silver/80 [&_a]:text-rose [&_a]:underline [&_a]:underline-offset-2 [&_em]:italic [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-primary [&_table]:my-5 [&_table]:w-full [&_table]:min-w-max [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-[0.6rem] [&_th]:uppercase [&_th]:tracking-[0.1em] [&_th]:text-muted-foreground [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
+                className="mt-6 max-w-md overflow-x-auto text-pretty text-sm leading-relaxed text-silver/80 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_a]:text-rose [&_a]:underline [&_a]:underline-offset-2 [&_em]:italic [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-primary [&_table]:my-5 [&_table]:w-full [&_table]:min-w-max [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-[0.6rem] [&_th]:uppercase [&_th]:tracking-[0.1em] [&_th]:text-muted-foreground [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
                 dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
               />
             ) : (

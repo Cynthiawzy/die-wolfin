@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { EnterChrome } from '@/components/enter-chrome'
@@ -10,10 +9,6 @@ import './closet-charms.css'
 
 export function ClosetView() {
   const { viewProduct, reducedMotion } = useStore()
-
-  const scrollToPieces = () => {
-    document.getElementById('shop-pieces')?.scrollIntoView({ behavior: 'smooth' })
-  }
 
   // Staggers each bubble's own fade-up as the grid scrolls into view,
   // rather than one Reveal around the whole grid — a wrapping div per
@@ -44,7 +39,7 @@ export function ClosetView() {
           src="/images/hero-image-light.webp"
           alt="Two models in black leather jackets with fur-trimmed hoods, facing away from each other"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: '50% 15%', filter: 'brightness(0.86) saturate(0.85) contrast(1.08)' }}
+          style={{ objectPosition: '50% 25%', filter: 'brightness(0.86) saturate(0.85) contrast(1.08)' }}
           initial={{ scale: 1.12 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
@@ -66,8 +61,7 @@ export function ClosetView() {
           <Reveal delay={0.2}>
             <EnterChrome
               label="Browse the pieces"
-              icon={<ArrowRight className="h-4 w-4" />}
-              onClick={scrollToPieces}
+              onClick={() => viewProduct('leather-jacket')}
               data-cursor="hover"
               textClassName="text-xs"
               className="mt-9"
