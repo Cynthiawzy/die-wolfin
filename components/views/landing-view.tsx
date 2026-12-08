@@ -171,14 +171,15 @@ export function LandingView() {
           ease: 'easeOut',
         }}
       >
-        <motion.p
-          initial={{ opacity: 0, y: 14, letterSpacing: '0.2em' }}
-          animate={{ opacity: 1, y: 0, letterSpacing: '0.35em' }}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src="/images/wordmark-logo.webp"
+          alt="atelier.dollmoire"
+          initial={{ opacity: 0, y: 14, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.8, ease: doorEase }}
-          className="mb-5 font-wordmark text-2xl tracking-[0.35em] text-primary sm:text-3xl"
-        >
-          atelier.dollmoire
-        </motion.p>
+          className="mb-5 h-16 w-auto sm:h-20"
+        />
 
         <motion.h1
           initial={{ opacity: 0, y: 18, scale: 1.04 }}

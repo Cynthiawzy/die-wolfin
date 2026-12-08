@@ -31,9 +31,12 @@ export function SiteNav() {
               className="group flex shrink-0 items-center gap-2"
               aria-label="Return to the doors"
             >
-              <span className="whitespace-nowrap font-wordmark text-lg tracking-[0.06em] text-primary transition-colors group-hover:text-rose sm:text-xl sm:tracking-[0.12em]">
-                atelier.dollmoire
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wordmark-logo.webp"
+                alt="atelier.dollmoire"
+                className="h-9 w-auto transition-opacity group-hover:opacity-80 sm:h-10"
+              />
             </button>
 
             <div className="flex items-center gap-4 sm:gap-9">

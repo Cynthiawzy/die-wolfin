@@ -9,9 +9,8 @@ export function SiteFooter() {
   return (
     <footer className="dot-texture border-t border-border bg-[#0a0a0a]">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-12 text-center sm:px-8">
-        <p className="font-wordmark text-sm tracking-[0.35em] text-muted-foreground">
-          atelier.dollmoire
-        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/wordmark-logo.webp" alt="atelier.dollmoire" className="h-10 w-auto opacity-80" />
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <button
             onClick={() => navigate('contact')}
