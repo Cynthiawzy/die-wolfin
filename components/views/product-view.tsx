@@ -195,15 +195,15 @@ export function ProductView() {
             )}
 
             {showGalleryNav && (
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+              <div className="absolute bottom-3 left-3 flex gap-1.5">
                 {gallery.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveImage(i)}
                     aria-label={`View image ${i + 1}`}
                     data-cursor="hover"
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === activeImage ? 'w-5 bg-rose' : 'w-1.5 bg-silver/50'
+                    className={`h-1 w-5 rounded-sm transition-colors ${
+                      i === activeImage ? 'bg-primary' : 'bg-silver/40'
                     }`}
                   />
                 ))}
@@ -380,15 +380,15 @@ export function ProductView() {
                 </button>
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2"
+                  className="absolute bottom-6 left-6 flex gap-2"
                 >
                   {gallery.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setActiveImage(i)}
                       aria-label={`View image ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === activeImage ? 'w-6 bg-rose' : 'w-1.5 bg-silver/50'
+                      className={`h-1 w-6 rounded-sm transition-colors ${
+                        i === activeImage ? 'bg-primary' : 'bg-silver/40'
                       }`}
                     />
                   ))}
