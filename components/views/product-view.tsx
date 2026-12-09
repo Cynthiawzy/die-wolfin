@@ -174,13 +174,12 @@ export function ProductView() {
 
               {showGalleryNav && isFinePointer && (
                 <>
-                  {/* Edge hover zones — arrows stay hidden until the cursor
-                    nears that side, rather than sitting on screen all the
-                    time. A click anywhere in the zone besides the arrow
-                    itself still opens the lightbox, same as the image. */}
+                  {/* Edge click zones — the arrow itself is always visible;
+                    a click anywhere in the zone besides the arrow still
+                    opens the lightbox, same as the image. */}
                   <div
                     onClick={() => setLightboxOpen(true)}
-                    className="group/left absolute inset-y-0 left-0 w-12 cursor-zoom-in"
+                    className="absolute inset-y-0 left-0 w-12 cursor-zoom-in"
                   >
                     <button
                       onClick={(e) => {
@@ -188,14 +187,14 @@ export function ProductView() {
                         prevImage();
                       }}
                       aria-label="Previous image"
-                      className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver/90 opacity-0 transition-opacity duration-200 group-hover/left:opacity-100 hover:text-white"
+                      className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver transition-colors duration-200 hover:text-white"
                     >
                       <ChevronLeft className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
                     </button>
                   </div>
                   <div
                     onClick={() => setLightboxOpen(true)}
-                    className="group/right absolute inset-y-0 right-0 w-12 cursor-zoom-in"
+                    className="absolute inset-y-0 right-0 w-12 cursor-zoom-in"
                   >
                     <button
                       onClick={(e) => {
@@ -203,7 +202,7 @@ export function ProductView() {
                         nextImage();
                       }}
                       aria-label="Next image"
-                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver/90 opacity-0 transition-opacity duration-200 group-hover/right:opacity-100 hover:text-white"
+                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver transition-colors duration-200 hover:text-white"
                     >
                       <ChevronRight className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
                     </button>
