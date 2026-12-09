@@ -153,7 +153,7 @@ export function CartDrawer() {
                   <span className="text-[0.7rem] uppercase tracking-[0.28em] text-muted-foreground">
                     Subtotal · {cartCount} {cartCount === 1 ? 'piece' : 'pieces'}
                   </span>
-                  <span className="font-serif text-xl text-primary">
+                  <span className="text-xl text-primary">
                     {formatPrice(subtotal, cartCurrency)}
                   </span>
                 </div>
