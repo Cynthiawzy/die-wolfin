@@ -28,6 +28,7 @@ const PRODUCTS_QUERY = `
             edges {
               node {
                 id
+                availableForSale
                 price {
                   amount
                   currencyCode
@@ -141,6 +142,7 @@ type Money = { amount: string; currencyCode: string }
 
 type ShopifyVariantNode = {
   id: string
+  availableForSale: boolean
   price: Money
   compareAtPrice: Money | null
   selectedOptions: { name: string; value: string }[]
@@ -283,6 +285,7 @@ function mapProduct(node: ShopifyProductNode): Product {
       size,
       price: parseFloat(v.price.amount),
       compareAtPrice: v.compareAtPrice ? parseFloat(v.compareAtPrice.amount) : undefined,
+      available: v.availableForSale,
     }
   })
 

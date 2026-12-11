@@ -78,6 +78,11 @@ export function ProductView() {
 
   const price = product.salePrice ?? product.price;
   const needsSize = !!product.sizes?.length;
+  const allSoldOut =
+    needsSize &&
+    product.sizes!.every(
+      (s) => product.variants.find((v) => v.size === s)?.available === false,
+    );
   const ready = !needsSize || size;
   const relatedProducts = products.filter((p) => p.id !== product.id);
 
@@ -87,6 +92,7 @@ export function ProductView() {
     setActiveImage((i) => (i - 1 + gallery.length) % gallery.length);
 
   const handleAddToCart = () => {
+    if (allSoldOut) return;
     if (!ready) {
       setShowHint(true);
       return;
@@ -297,23 +303,32 @@ export function ProductView() {
                   Size{size ? ` · ${size}` : ""}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {product.sizes!.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => {
-                        setSize(s);
-                        setShowHint(false);
-                      }}
-                      data-cursor="hover"
-                      className={`min-h-11 min-w-11 border px-3 py-2.5 text-[0.7rem] uppercase tracking-[0.15em] transition-colors ${
-                        size === s
-                          ? "border-rose bg-rose/10 text-primary"
-                          : "border-border text-silver hover:border-silver"
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                  {product.sizes!.map((s) => {
+                    const soldOut =
+                      product.variants.find((v) => v.size === s)?.available === false;
+                    return (
+                      <button
+                        key={s}
+                        onClick={() => {
+                          if (soldOut) return;
+                          setSize(s);
+                          setShowHint(false);
+                        }}
+                        disabled={soldOut}
+                        aria-disabled={soldOut}
+                        data-cursor={soldOut ? undefined : "hover"}
+                        className={`min-h-11 min-w-11 border px-3 py-2.5 text-[0.7rem] uppercase tracking-[0.15em] transition-colors ${
+                          soldOut
+                            ? "cursor-not-allowed border-border/50 text-muted-foreground/50 line-through"
+                            : size === s
+                              ? "border-rose bg-rose/10 text-primary"
+                              : "border-border text-silver hover:border-silver"
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </Reveal>
@@ -322,14 +337,23 @@ export function ProductView() {
           <Reveal delay={0.25}>
             <motion.button
               onClick={handleAddToCart}
-              data-cursor="hover"
-              whileTap={{ scale: 0.98 }}
-              className="group mt-10 flex w-full max-w-sm items-center justify-center gap-2 border border-rose/60 bg-rose py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent-foreground transition-colors hover:bg-rose/90"
+              disabled={allSoldOut}
+              data-cursor={allSoldOut ? undefined : "hover"}
+              whileTap={allSoldOut ? undefined : { scale: 0.98 }}
+              className={`group mt-10 flex w-full max-w-sm items-center justify-center gap-2 border py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] transition-colors ${
+                allSoldOut
+                  ? "cursor-not-allowed border-border bg-transparent text-muted-foreground"
+                  : "border-rose/60 bg-rose text-accent-foreground hover:bg-rose/90"
+              }`}
             >
-              <Plus className="h-3.5 w-3.5" />
-              {product.preorder ? "Reserve this piece" : "Add to bag"}
+              {!allSoldOut && <Plus className="h-3.5 w-3.5" />}
+              {allSoldOut
+                ? "Sold out"
+                : product.preorder
+                  ? "Reserve this piece"
+                  : "Add to bag"}
             </motion.button>
-            {showHint && (
+            {showHint && !allSoldOut && (
               <p className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-rose">
                 Select a size to continue.
               </p>

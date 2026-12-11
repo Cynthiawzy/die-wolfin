@@ -6,6 +6,7 @@ export type ProductVariant = {
   size?: string
   price: number
   compareAtPrice?: number
+  available: boolean
 }
 
 export type Product = {
