@@ -187,9 +187,15 @@ export function ProductView() {
                         prevImage();
                       }}
                       aria-label="Previous image"
-                      className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver transition-colors duration-200 hover:text-white"
+                      className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
                     >
-                      <ChevronLeft className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
+                      <ChevronLeft
+                        className="h-6 w-6"
+                        style={{
+                          filter:
+                            "drop-shadow(0 0 2px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(0,0,0,0.6))",
+                        }}
+                      />
                     </button>
                   </div>
                   <div
@@ -202,9 +208,15 @@ export function ProductView() {
                         nextImage();
                       }}
                       aria-label="Next image"
-                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-silver transition-colors duration-200 hover:text-white"
+                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
                     >
-                      <ChevronRight className="h-5 w-5 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]" />
+                      <ChevronRight
+                        className="h-6 w-6"
+                        style={{
+                          filter:
+                            "drop-shadow(0 0 2px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(0,0,0,0.6))",
+                        }}
+                      />
                     </button>
                   </div>
                 </>
