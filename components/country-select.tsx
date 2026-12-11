@@ -20,22 +20,40 @@ export function CountrySelect() {
   // throwing off the footer row's centering against the wordmark/copyright
   // above and below. Measuring the current label's real rendered width and
   // setting it explicitly keeps the box sized to just what's showing.
+  //
+  // This used to measure via a canvas 2D context, approximating
+  // letter-spacing by hand (`letterSpacing * label.length`). Canvas text
+  // measurement doesn't reproduce the browser's actual text layout —
+  // letter-spacing isn't applied uniformly after every glyph the way the
+  // approximation assumed — so the computed width came out a hair too
+  // narrow and the <select> clipped its last character, the closing ")".
+  // Measuring with a real, identically-styled off-DOM span gives the exact
+  // layout width instead of an approximation.
   useEffect(() => {
     const el = selectRef.current
     if (!el) return
     const opt = COUNTRY_OPTIONS.find((o) => o.code === country)
     if (!opt) return
 
-    const label = `${opt.label} (${opt.currency})`.toUpperCase()
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
+    const label = `${opt.label} (${opt.currency})`
     const style = getComputedStyle(el)
-    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
-    const letterSpacing = parseFloat(style.letterSpacing) || 0
-    const width = ctx.measureText(label).width + letterSpacing * label.length
-    el.style.width = `${Math.ceil(width)}px`
+
+    const span = document.createElement('span')
+    span.textContent = label
+    span.style.position = 'absolute'
+    span.style.visibility = 'hidden'
+    span.style.whiteSpace = 'pre'
+    span.style.font = style.font
+    span.style.letterSpacing = style.letterSpacing
+    span.style.textTransform = style.textTransform
+    document.body.appendChild(span)
+    const width = span.getBoundingClientRect().width
+    document.body.removeChild(span)
+
+    // +4px safety margin: a few px of extra right-side slack is invisible
+    // on a thin, borderless, uppercase-tracked label, but clipping the
+    // closing ")" is a real bug — better to round generously than exactly.
+    el.style.width = `${Math.ceil(width) + 4}px`
   }, [country])
 
   return (
