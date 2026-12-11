@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import { useStore } from "@/components/store";
@@ -32,19 +32,6 @@ export function ProductView() {
   const [showHint, setShowHint] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [isFinePointer, setIsFinePointer] = useState(false);
-  const didSwipeRef = useRef(false);
-
-  // Drag-to-swipe is the natural gesture on touch, but on desktop a mouse
-  // drag too easily fires by accident while just trying to click — there,
-  // edge-hover arrows are the better affordance instead.
-  useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setIsFinePointer(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   // Computed before the early return (rules of hooks: the effect below
   // needs gallery.length regardless of whether `product` exists yet).
@@ -130,41 +117,8 @@ export function ProductView() {
                   key={activeImage}
                   src={gallery[activeImage]}
                   alt={product.name}
-                  onClick={() => {
-                    // A swipe ends with a pointer-up right on the image, which
-                    // would otherwise also fire this click and pop the
-                    // lightbox open right after the user just swiped.
-                    if (didSwipeRef.current) {
-                      didSwipeRef.current = false;
-                      return;
-                    }
-                    setLightboxOpen(true);
-                  }}
-                  drag={showGalleryNav && !isFinePointer ? "x" : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.3}
-                  onDragStart={() => {
-                    // Set as soon as the gesture is recognized as a drag (not
-                    // at drag end) — the browser's native click can otherwise
-                    // fire before onDragEnd gets a chance to flag it.
-                    didSwipeRef.current = true;
-                  }}
-                  onDragEnd={(_, info) => {
-                    const SWIPE_THRESHOLD = 60;
-                    if (info.offset.x < -SWIPE_THRESHOLD) nextImage();
-                    else if (info.offset.x > SWIPE_THRESHOLD) prevImage();
-                    // Most drags never trigger a click at all — release the
-                    // guard shortly after so it doesn't block some later,
-                    // unrelated click.
-                    setTimeout(() => {
-                      didSwipeRef.current = false;
-                    }, 300);
-                  }}
-                  className={`absolute inset-0 h-full w-full touch-pan-y object-cover ${
-                    showGalleryNav && !isFinePointer
-                      ? "cursor-grab active:cursor-grabbing"
-                      : "cursor-zoom-in"
-                  }`}
+                  onClick={() => setLightboxOpen(true)}
+                  className="absolute inset-0 h-full w-full cursor-zoom-in object-cover"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -172,14 +126,14 @@ export function ProductView() {
                 />
               </AnimatePresence>
 
-              {showGalleryNav && isFinePointer && (
+              {showGalleryNav && (
                 <>
                   {/* Edge click zones — the arrow itself is always visible;
                     a click anywhere in the zone besides the arrow still
                     opens the lightbox, same as the image. */}
                   <div
                     onClick={() => setLightboxOpen(true)}
-                    className="absolute inset-y-0 left-0 w-12 cursor-zoom-in"
+                    className="absolute inset-y-0 left-0 w-14 cursor-zoom-in"
                   >
                     <button
                       onClick={(e) => {
@@ -187,7 +141,7 @@ export function ProductView() {
                         prevImage();
                       }}
                       aria-label="Previous image"
-                      className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
+                      className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
                     >
                       <ChevronLeft
                         className="h-6 w-6"
@@ -200,7 +154,7 @@ export function ProductView() {
                   </div>
                   <div
                     onClick={() => setLightboxOpen(true)}
-                    className="absolute inset-y-0 right-0 w-12 cursor-zoom-in"
+                    className="absolute inset-y-0 right-0 w-14 cursor-zoom-in"
                   >
                     <button
                       onClick={(e) => {
@@ -208,7 +162,7 @@ export function ProductView() {
                         nextImage();
                       }}
                       aria-label="Next image"
-                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
+                      className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-white transition-opacity duration-200 hover:opacity-80"
                     >
                       <ChevronRight
                         className="h-6 w-6"
