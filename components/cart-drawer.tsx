@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
@@ -27,6 +28,20 @@ export function CartDrawer() {
   } = useStore()
 
   const lines = cart?.lines ?? []
+
+  // Without this, the drawer sits fixed on top of the page but the page
+  // itself stays scrollable underneath it — on mobile, a swipe inside the
+  // drawer can scroll the body behind it instead (the drawer doesn't visibly
+  // move, but its own native scrollbar does, which reads as "stuck"). Same
+  // lock the lightbox already uses in product-view.tsx.
+  useEffect(() => {
+    if (!cartOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [cartOpen])
 
   return (
     <AnimatePresence>
