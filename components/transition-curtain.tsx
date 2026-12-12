@@ -9,7 +9,7 @@ export function TransitionCurtain() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center bg-noir"
+      className="pointer-events-none fixed inset-0 z-[80] flex h-dvh items-center justify-center bg-noir"
       initial={false}
       animate={{ opacity: transitioning ? 1 : 0 }}
       transition={{ duration: 0.8, ease: [0.45, 0.05, 0.2, 1] }}

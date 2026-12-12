@@ -33,7 +33,7 @@ export function CartDrawer() {
       {cartOpen && (
         <>
           <motion.div
-            className="fixed inset-0 z-[90] bg-noir/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] h-dvh bg-noir/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -41,7 +41,7 @@ export function CartDrawer() {
             onClick={() => setCartOpen(false)}
           />
           <motion.aside
-            className="fixed inset-y-0 right-0 z-[95] flex w-full max-w-md flex-col border-l border-border bg-[#0e0e0e]"
+            className="fixed right-0 top-0 z-[95] flex h-dvh w-full max-w-md flex-col border-l border-border bg-[#0e0e0e]"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

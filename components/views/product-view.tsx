@@ -317,14 +317,25 @@ export function ProductView() {
                         disabled={soldOut}
                         aria-disabled={soldOut}
                         data-cursor={soldOut ? undefined : "hover"}
-                        className={`min-h-11 min-w-11 border px-3 py-2.5 text-[0.7rem] uppercase tracking-[0.15em] transition-colors ${
+                        className={`relative min-h-11 min-w-11 px-3 py-2.5 text-[0.7rem] uppercase tracking-[0.15em] transition-colors ${
                           soldOut
-                            ? "cursor-not-allowed border-border/50 text-muted-foreground/50 line-through"
+                            ? "cursor-not-allowed border border-border/40 bg-white/[0.03] text-muted-foreground/40"
                             : size === s
-                              ? "border-rose bg-rose/10 text-primary"
-                              : "border-border text-silver hover:border-silver"
+                              ? "border-2 border-rose bg-rose/10 text-primary"
+                              : "border-2 border-silver text-silver hover:border-primary hover:text-primary"
                         }`}
                       >
+                        {/* A real centered line instead of the `line-through`
+                            text-decoration — that utility positions the strike
+                            using the font's own metrics, which for a single
+                            uppercase glyph in a small box reads as noticeably
+                            off-center. This one is centered on the box itself. */}
+                        {soldOut && (
+                          <span
+                            aria-hidden
+                            className="pointer-events-none absolute left-1/2 top-1/2 h-px w-[1.1em] -translate-x-1/2 -translate-y-1/2 bg-muted-foreground/40"
+                          />
+                        )}
                         {s}
                       </button>
                     );
@@ -397,7 +408,7 @@ export function ProductView() {
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-noir/95 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex h-dvh items-center justify-center bg-noir/95 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -419,7 +430,7 @@ export function ProductView() {
                 src={gallery[activeImage]}
                 alt={product.name}
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[90vh] max-w-[90vw] cursor-default object-contain"
+                className="max-h-[90dvh] max-w-[90vw] cursor-default object-contain"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

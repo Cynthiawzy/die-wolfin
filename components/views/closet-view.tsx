@@ -27,7 +27,7 @@ export function ClosetView() {
   return (
     <div className="relative overflow-hidden">
       {/* Hero */}
-      <section className="relative flex min-h-[92vh] items-end overflow-hidden">
+      <section className="relative flex min-h-[92dvh] items-end overflow-hidden">
         {/* Scoped to the hero itself (not the whole combined section) — a
             portrait photo like this one needs its own crop math; stretching
             it across the much taller category section below squashed the
