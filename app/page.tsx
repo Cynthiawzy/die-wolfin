@@ -9,11 +9,11 @@ export default async function Page() {
   const country = cookieStore.get(COUNTRY_COOKIE_NAME)?.value ?? DEFAULT_COUNTRY
   const products = await getShopifyProducts(country)
 
-  // The closet view's hero photo only starts downloading once that view
-  // mounts, ~3.3s into the door-opening animation — too late to avoid a
-  // visible pop-in. Preloading it from the very first page load gives the
-  // browser the whole animation to fetch it in the background instead.
-  preload('/images/hero-image-light.webp', { as: 'image' })
+  // This is now visible partway through the door-opening animation itself
+  // (landing-view.tsx), well before the closet view mounts — preloading it
+  // from the very first page load gives the browser the whole animation to
+  // fetch it in the background instead of popping in once the doors swing.
+  preload('/images/background-after-door-open.jpg', { as: 'image' })
 
   return <Experience products={products} country={country} />
 }

@@ -60,20 +60,23 @@ export function LandingView() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-noir/60"
       />
 
-      {/* Warm interior glow revealed behind the doors */}
+      {/* What's revealed behind the doors as they open — the same backdrop
+          the closet view opens on, so there's no jarring swap once the
+          curtain lifts: this is already on screen, the doors just swung
+          aside to show it. Replaces the old abstract pink/black glow, which
+          read as a placeholder lingering through the transition. */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        className="pointer-events-none absolute inset-0"
         initial={false}
         animate={{ opacity: opening ? 1 : doorsIn ? 0.25 : 0 }}
         transition={{ duration: OPEN_MS / 1000, ease: doorEase }}
       >
-        <div
-          className="h-[70%] w-[55%] rounded-full blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(224,183,195,0.55) 0%, rgba(120,70,80,0.25) 40%, transparent 70%)',
-          }}
+        <img
+          src="/images/background-after-door-open.jpg"
+          alt=""
+          draggable={false}
+          className="h-full w-full object-cover"
         />
       </motion.div>
 
