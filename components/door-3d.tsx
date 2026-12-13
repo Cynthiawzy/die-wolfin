@@ -14,8 +14,14 @@ const CAMERA_FOV = 30
 // sides. CameraRig below recomputes the distance from the door's real
 // (loaded) width and the canvas's live aspect every time either changes, the
 // same math `object-fit: cover` does for an <img>, so it fills the frame on
-// any window size. This fallback only matters for the handful of frames
-// before the model has loaded and reported its width.
+// any desktop window size.
+//
+// On narrow/portrait (mobile) viewports that same formula pulls the camera
+// back far enough to reveal the door's arched top — which, being rounded,
+// then leaves the square top corners of the screen uncovered. Mobile keeps
+// the old fixed, tighter framing instead (below this breakpoint, cropped
+// above the arch entirely, same as before this dynamic fit was added).
+const MOBILE_BREAKPOINT_PX = 768
 const FALLBACK_CAMERA_Z = 2.6
 
 // Same curve + timings as landing-view.tsx's doorEase/ARRIVE_MS/OPEN_MS, so
@@ -109,8 +115,22 @@ function CameraRig({ doorWidth }: { doorWidth: number | null }) {
   const { camera, size } = useThree()
 
   useEffect(() => {
-    if (!doorWidth || size.height === 0) return
+    if (size.width === 0 || size.height === 0) return
     const persp = camera as THREE.PerspectiveCamera
+
+    // Mobile keeps the old fixed, tighter framing regardless of the loaded
+    // door's width — set explicitly (not left as a no-op) so an in-session
+    // resize across the breakpoint (e.g. rotating a tablet, or resizing a
+    // desktop window down) always lands back on the right framing for the
+    // new size.
+    if (size.width < MOBILE_BREAKPOINT_PX) {
+      persp.position.set(0, EYE_Y, FALLBACK_CAMERA_Z)
+      persp.lookAt(0, EYE_Y, 0)
+      persp.updateProjectionMatrix()
+      return
+    }
+    if (!doorWidth) return
+
     const aspect = size.width / size.height
     const vFov = (CAMERA_FOV * Math.PI) / 180
     // Exact distance at which the visible width equals the door's real
