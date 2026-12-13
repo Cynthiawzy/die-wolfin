@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useStore } from '@/components/store'
 import { OrnateCross3D } from '@/components/ornate-cross-3d'
+import { Door3D } from '@/components/door-3d'
 import { EnterChrome } from '@/components/enter-chrome'
 
 const doorEase = [0.76, 0, 0.24, 1] as const
 
 const ARRIVE_MS = 900
 const OPEN_MS = 1600
-const DOOR_EDGE_PX = 42
 
 type Phase = 'idle' | 'arriving' | 'opening'
 
@@ -33,10 +33,7 @@ export function LandingView() {
   const opening = phase === 'opening'
 
   return (
-    <section
-      className="relative h-[100dvh] w-full overflow-hidden bg-noir"
-      style={{ perspective: '1800px' }}
-    >
+    <section className="relative h-[100dvh] w-full overflow-hidden bg-noir">
       {/* Waiting-room backdrop, visible until the doors rise into view */}
       <img
         src="/images/landing-bg.webp"
@@ -67,87 +64,17 @@ export function LandingView() {
         />
       </motion.div>
 
-      {/* Left door leaf */}
+      {/* Real 3D door — a modeled, lit double door (not a flat image on a
+          CSS-rotated plane), so its shading actually changes as it swings
+          instead of reading as a paper cutout. */}
       <motion.div
         aria-hidden
-        className="absolute inset-y-0 left-0 w-1/2 origin-left overflow-hidden"
-        style={{
-          boxShadow: 'inset -30px 0 60px -20px rgba(0,0,0,0.9)',
-          transformStyle: 'preserve-3d',
-        }}
-        initial={{ opacity: 0, y: 48 }}
-        animate={{
-          opacity: doorsIn ? 1 : 0,
-          y: doorsIn ? 0 : 48,
-          rotateY: opening ? -115 : 0,
-          x: opening ? '-6%' : 0,
-        }}
-        transition={{
-          duration: opening ? OPEN_MS / 1000 : ARRIVE_MS / 1000,
-          ease: doorEase,
-        }}
+        className="absolute inset-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: doorsIn ? 1 : 0 }}
+        transition={{ duration: ARRIVE_MS / 1000, ease: doorEase }}
       >
-        <img
-          src="/images/doors.webp"
-          alt=""
-          draggable={false}
-          className="absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-cover"
-        />
-        {/* Slab thickness on the free (right) edge — a real extruded 3D face,
-            not part of the flat image, so the door reads as solid rather
-            than a paper cutout as it swings past the viewer's eye-line */}
-        <div
-          aria-hidden
-          className="absolute inset-y-0 right-0"
-          style={{
-            width: DOOR_EDGE_PX,
-            transformOrigin: 'right center',
-            transform: 'rotateY(90deg)',
-            background:
-              'linear-gradient(to right, #030405 0%, #141c1f 40%, #0a1012 70%, #020203 100%)',
-            boxShadow: 'inset 0 0 26px rgba(0,0,0,0.9), 0 0 14px rgba(224,183,195,0.3)',
-          }}
-        />
-      </motion.div>
-      {/* Right door leaf */}
-      <motion.div
-        aria-hidden
-        className="absolute inset-y-0 right-0 w-1/2 origin-right overflow-hidden"
-        style={{
-          boxShadow: 'inset 30px 0 60px -20px rgba(0,0,0,0.9)',
-          transformStyle: 'preserve-3d',
-        }}
-        initial={{ opacity: 0, y: 48 }}
-        animate={{
-          opacity: doorsIn ? 1 : 0,
-          y: doorsIn ? 0 : 48,
-          rotateY: opening ? 115 : 0,
-          x: opening ? '6%' : 0,
-        }}
-        transition={{
-          duration: opening ? OPEN_MS / 1000 : ARRIVE_MS / 1000,
-          ease: doorEase,
-        }}
-      >
-        <img
-          src="/images/doors.webp"
-          alt=""
-          draggable={false}
-          className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-cover"
-        />
-        {/* Slab thickness on the free (left) edge */}
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-0"
-          style={{
-            width: DOOR_EDGE_PX,
-            transformOrigin: 'left center',
-            transform: 'rotateY(-90deg)',
-            background:
-              'linear-gradient(to left, #030405 0%, #141c1f 40%, #0a1012 70%, #020203 100%)',
-            boxShadow: 'inset 0 0 26px rgba(0,0,0,0.9), 0 0 14px rgba(224,183,195,0.3)',
-          }}
-        />
+        <Door3D phase={phase} className="h-full w-full" />
       </motion.div>
 
       {/* Seam vignette */}
