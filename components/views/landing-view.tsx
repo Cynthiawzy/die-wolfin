@@ -77,6 +77,19 @@ export function LandingView() {
           alt=""
           draggable={false}
           className="h-full w-full object-cover"
+          style={{
+            // The door leaves pivot at their outer edges, so as they swing
+            // open, the frame geometry baked into that outer edge sweeps
+            // inward with them — opening a sliver at the screen's left/right
+            // edges where this backdrop shows through mid-swing. Fading the
+            // backdrop to transparent right at those edges (revealing the
+            // section's own noir behind it) turns that sliver into shadow
+            // instead of a hard photographic edge.
+            maskImage:
+              'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+          }}
         />
       </motion.div>
 

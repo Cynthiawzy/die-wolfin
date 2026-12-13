@@ -1,12 +1,22 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useRef } from 'react'
-import { Canvas, useFrame, useLoader } from '@react-three/fiber'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { cubicBezier } from 'framer-motion'
 
 const DOOR_URL = '/models/door-entrance/scene.gltf'
+const EYE_Y = 1.85
+const CAMERA_FOV = 30
+// A static camera distance only "covers" edge-to-edge at the one aspect
+// ratio it was tuned for — a wider desktop window reopens a gap at the
+// sides. CameraRig below recomputes the distance from the door's real
+// (loaded) width and the canvas's live aspect every time either changes, the
+// same math `object-fit: cover` does for an <img>, so it fills the frame on
+// any window size. This fallback only matters for the handful of frames
+// before the model has loaded and reported its width.
+const FALLBACK_CAMERA_Z = 2.6
 
 // Same curve + timings as landing-view.tsx's doorEase/ARRIVE_MS/OPEN_MS, so
 // the 3D leaves move on the identical schedule as the rest of the sequence.
@@ -95,7 +105,27 @@ function DoorLeaf({
   )
 }
 
-function DoorModel({ phase }: { phase: Phase }) {
+function CameraRig({ doorWidth }: { doorWidth: number | null }) {
+  const { camera, size } = useThree()
+
+  useEffect(() => {
+    if (!doorWidth || size.height === 0) return
+    const persp = camera as THREE.PerspectiveCamera
+    const aspect = size.width / size.height
+    const vFov = (CAMERA_FOV * Math.PI) / 180
+    // Exact distance at which the visible width equals the door's real
+    // width for this aspect ratio, pulled in ~3% closer as overscan so
+    // antialiasing/rounding never leaves a hairline gap at the edges.
+    const coverZ = doorWidth / (2 * Math.tan(vFov / 2) * aspect)
+    persp.position.set(0, EYE_Y, coverZ * 0.97)
+    persp.lookAt(0, EYE_Y, 0)
+    persp.updateProjectionMatrix()
+  }, [camera, doorWidth, size.width, size.height])
+
+  return null
+}
+
+function DoorModel({ phase, onWidth }: { phase: Phase; onWidth: (width: number) => void }) {
   const gltf = useLoader(GLTFLoader, DOOR_URL)
 
   const phaseStartedAt = useRef(performance.now())
@@ -136,6 +166,10 @@ function DoorModel({ phase }: { phase: Phase }) {
     return { geometry: geo, material: mat, halfWidth: hw }
   }, [gltf])
 
+  useEffect(() => {
+    onWidth(halfWidth * 2)
+  }, [halfWidth, onWidth])
+
   return (
     <group>
       <DoorLeaf
@@ -159,20 +193,23 @@ function DoorModel({ phase }: { phase: Phase }) {
 }
 
 export function Door3D({ phase, className }: { phase: Phase; className?: string }) {
+  const [doorWidth, setDoorWidth] = useState<number | null>(null)
+
   return (
     <div className={className}>
       <Canvas
-        camera={{ position: [0, 1.85, 2.6], fov: 30 }}
+        camera={{ position: [0, EYE_Y, FALLBACK_CAMERA_Z], fov: CAMERA_FOV }}
         gl={{ antialias: true, localClippingEnabled: true }}
         dpr={[1, 2]}
-        onCreated={({ camera }) => camera.lookAt(0, 1.85, 0)}
+        onCreated={({ camera }) => camera.lookAt(0, EYE_Y, 0)}
       >
         <ambientLight intensity={0.45} color="#c7cbd4" />
         <directionalLight position={[2.4, 4.5, 3.2]} intensity={1.3} color="#eef0f4" />
         <pointLight position={[0, 1.8, -1.4]} intensity={2.2} color="#e0b7c3" distance={7} decay={2} />
         <pointLight position={[-2, 1, 3]} intensity={0.5} color="#3f4450" distance={8} decay={2} />
+        <CameraRig doorWidth={doorWidth} />
         <Suspense fallback={null}>
-          <DoorModel phase={phase} />
+          <DoorModel phase={phase} onWidth={setDoorWidth} />
         </Suspense>
       </Canvas>
     </div>
