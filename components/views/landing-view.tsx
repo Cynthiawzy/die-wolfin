@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useStore } from '@/components/store'
 import { OrnateCross3D } from '@/components/ornate-cross-3d'
@@ -17,6 +17,19 @@ type Phase = 'idle' | 'arriving' | 'opening'
 export function LandingView() {
   const { navigate, reducedMotion } = useStore()
   const [phase, setPhase] = useState<Phase>('idle')
+
+  // This view is meant to be exactly one screen, no scrolling — but on
+  // mobile a pull-down gesture still rubber-bands the body past its top,
+  // which briefly reveals a scrollbar. Locking body scroll while this view
+  // is mounted (same pattern as the cart drawer/lightbox) stops that bounce
+  // instead of just hiding its result.
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
 
   const enter = () => {
     if (reducedMotion) {
