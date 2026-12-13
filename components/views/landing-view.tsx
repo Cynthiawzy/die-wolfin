@@ -60,11 +60,9 @@ export function LandingView() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-noir/60"
       />
 
-      {/* What's revealed behind the doors as they open — the same backdrop
-          the closet view opens on, so there's no jarring swap once the
-          curtain lifts: this is already on screen, the doors just swung
-          aside to show it. Replaces the old abstract pink/black glow, which
-          read as a placeholder lingering through the transition. */}
+      {/* What's revealed behind the doors as they open. Replaces the old
+          abstract pink/black glow, which read as a placeholder lingering
+          through the transition. */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -78,6 +76,12 @@ export function LandingView() {
           draggable={false}
           className="h-full w-full object-cover"
           style={{
+            // The photo's own bright stone balustrade and silvery wings read
+            // as a flash of white once this layer reaches full opacity
+            // against the otherwise near-black landing page. Darkening it
+            // here (same treatment the closet view gives its own hero photo)
+            // keeps the reveal moody instead of a sudden bright pop.
+            filter: 'brightness(0.55) saturate(0.75) contrast(1.05)',
             // The door leaves pivot at their outer edges, so as they swing
             // open, the frame geometry baked into that outer edge sweeps
             // inward with them — opening a sliver at the screen's left/right
