@@ -2,7 +2,6 @@
 
 import { useStore } from '@/components/store'
 import { CountrySelect } from '@/components/country-select'
-import { COOKIE_PREFS_EVENT, GA_MEASUREMENT_ID } from '@/lib/analytics'
 
 export function SiteFooter() {
   const { navigate } = useStore()
@@ -25,14 +24,6 @@ export function SiteFooter() {
           >
             Refund Policy
           </button>
-          {GA_MEASUREMENT_ID && (
-            <button
-              onClick={() => window.dispatchEvent(new Event(COOKIE_PREFS_EVENT))}
-              className="whitespace-nowrap text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-rose"
-            >
-              Cookie Settings
-            </button>
-          )}
           <CountrySelect />
         </div>
         <p className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
