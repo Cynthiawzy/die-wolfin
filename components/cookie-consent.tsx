@@ -27,10 +27,7 @@ export function CookieConsent() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col gap-3 border-t border-white/10 bg-noir/95 p-5 text-sm text-white/80 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-      <p className="max-w-2xl">
-        We use cookies to understand how visitors use this site. You can accept or decline —
-        your choice only affects analytics, never checkout.
-      </p>
+      <p className="max-w-2xl">We use cookies to understand analytics.</p>
       <div className="flex shrink-0 gap-3">
         <button
           onClick={() => respond(false)}
