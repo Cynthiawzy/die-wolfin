@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { updateAnalyticsConsent } from '@/lib/analytics'
+import { COOKIE_PREFS_EVENT, updateAnalyticsConsent } from '@/lib/analytics'
 
 const CONSENT_KEY = 'dollmoire_cookie_consent'
 
@@ -15,11 +15,15 @@ export function CookieConsent() {
     } else if (stored !== 'denied') {
       setVisible(true)
     }
+
+    const openPrefs = () => setVisible(true)
+    window.addEventListener(COOKIE_PREFS_EVENT, openPrefs)
+    return () => window.removeEventListener(COOKIE_PREFS_EVENT, openPrefs)
   }, [])
 
   const respond = (granted: boolean) => {
     window.localStorage.setItem(CONSENT_KEY, granted ? 'granted' : 'denied')
-    if (granted) updateAnalyticsConsent(true)
+    updateAnalyticsConsent(granted)
     setVisible(false)
   }
 
@@ -27,7 +31,10 @@ export function CookieConsent() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col gap-3 border-t border-white/10 bg-noir/95 p-5 text-sm text-white/80 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-      <p className="max-w-2xl">We use cookies to understand analytics.</p>
+      <p className="max-w-2xl">
+        We use cookies to enhance your experience and improve our website. You can manage your
+        preferences at any time.
+      </p>
       <div className="flex shrink-0 gap-3">
         <button
           onClick={() => respond(false)}
