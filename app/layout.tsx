@@ -30,7 +30,7 @@ const italiana = Italiana({
 })
 
 export const metadata: Metadata = {
-  title: 'atelier.dollmoire — Enter the Atelier',
+  title: 'atelier.dollmoire',
   description:
     'atelier.dollmoire is a dark, high-fashion house. Step through the doors into the closet and the shop. Considered couture, leather, lace, and rare archive pieces.',
   generator: 'v0.app',
