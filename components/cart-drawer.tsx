@@ -4,7 +4,31 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
-import { formatPriceWithCurrency } from '@/lib/products'
+import { formatPrice } from '@/lib/products'
+
+// The ISO code (e.g. "USD") set as a small, quiet, letter-spaced suffix
+// rather than plain text at the price's own size/weight — same treatment
+// the rest of the site gives secondary labels (see "Subtotal · N pieces"
+// below), so it reads as a unit label, not a second number competing with
+// the price.
+function PriceWithCurrency({
+  amount,
+  currency,
+  className,
+}: {
+  amount: number
+  currency: string
+  className: string
+}) {
+  return (
+    <span className={className}>
+      {formatPrice(amount, currency)}{' '}
+      <span className="text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground">
+        {currency}
+      </span>
+    </span>
+  )
+}
 
 // Local cart-thumbnail overrides, keyed by Shopify handle — same idea as
 // product-view.tsx's PRODUCT_GALLERIES. Anything absent here just falls
@@ -150,9 +174,11 @@ export function CartDrawer() {
                                 <Plus className="h-3 w-3" />
                               </button>
                             </div>
-                            <span className="font-sans text-sm text-silver">
-                              {formatPriceWithCurrency(line.totalAmount, line.currency)}
-                            </span>
+                            <PriceWithCurrency
+                              amount={line.totalAmount}
+                              currency={line.currency}
+                              className="font-sans text-sm text-silver"
+                            />
                           </div>
                         </div>
                       </li>
@@ -168,9 +194,11 @@ export function CartDrawer() {
                   <span className="text-[0.7rem] uppercase tracking-[0.28em] text-muted-foreground">
                     Subtotal · {cartCount} {cartCount === 1 ? 'piece' : 'pieces'}
                   </span>
-                  <span className="text-xl text-primary">
-                    {formatPriceWithCurrency(subtotal, cartCurrency)}
-                  </span>
+                  <PriceWithCurrency
+                    amount={subtotal}
+                    currency={cartCurrency}
+                    className="text-xl text-primary"
+                  />
                 </div>
                 <button
                   onClick={checkout}
