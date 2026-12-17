@@ -5,7 +5,8 @@ import { Plus } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { FramedProduct } from '@/components/framed-product'
-import { FILTERS, filterProducts, formatPrice } from '@/lib/products'
+import { FILTERS, filterProducts } from '@/lib/products'
+import { PriceWithCurrency } from '@/components/price-with-currency'
 import { cn } from '@/lib/utils'
 
 export function ShopView() {
@@ -137,15 +138,23 @@ export function ShopView() {
                   <div className="shrink-0 text-right">
                     {p.salePrice ? (
                       <>
-                        <p className="text-sm text-rose">
-                          {formatPrice(p.salePrice, p.currency)}
-                        </p>
-                        <p className="text-[0.7rem] text-muted-foreground line-through">
-                          {formatPrice(p.price, p.currency)}
-                        </p>
+                        <PriceWithCurrency
+                          amount={p.salePrice}
+                          currency={p.currency}
+                          className="block text-sm text-rose"
+                        />
+                        <PriceWithCurrency
+                          amount={p.price}
+                          currency={p.currency}
+                          className="block text-[0.7rem] text-muted-foreground line-through"
+                        />
                       </>
                     ) : (
-                      <p className="text-sm text-silver">{formatPrice(price, p.currency)}</p>
+                      <PriceWithCurrency
+                        amount={price}
+                        currency={p.currency}
+                        className="block text-sm text-silver"
+                      />
                     )}
                   </div>
                 </div>

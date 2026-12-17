@@ -4,31 +4,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
-import { formatPrice } from '@/lib/products'
-
-// The ISO code (e.g. "USD") set as a small, quiet, letter-spaced suffix
-// rather than plain text at the price's own size/weight — same treatment
-// the rest of the site gives secondary labels (see "Subtotal · N pieces"
-// below), so it reads as a unit label, not a second number competing with
-// the price.
-function PriceWithCurrency({
-  amount,
-  currency,
-  className,
-}: {
-  amount: number
-  currency: string
-  className: string
-}) {
-  return (
-    <span className={className}>
-      {formatPrice(amount, currency)}{' '}
-      <span className="text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground">
-        {currency}
-      </span>
-    </span>
-  )
-}
+import { PriceWithCurrency } from '@/components/price-with-currency'
 
 // Local cart-thumbnail overrides, keyed by Shopify handle — same idea as
 // product-view.tsx's PRODUCT_GALLERIES. Anything absent here just falls

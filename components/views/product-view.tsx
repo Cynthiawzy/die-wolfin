@@ -7,7 +7,7 @@ import { useStore } from "@/components/store";
 import { Reveal } from "@/components/reveal";
 import { FramedProduct } from "@/components/framed-product";
 import { NotifyMeForm } from "@/components/notify-me-form";
-import { formatPrice } from "@/lib/products";
+import { PriceWithCurrency } from "@/components/price-with-currency";
 import { shipsTo } from "@/lib/countries";
 
 // Local photo sets for products the client has dedicated carousel shots
@@ -271,17 +271,23 @@ export function ProductView() {
             <div className="mt-4 flex items-center gap-3">
               {product.salePrice ? (
                 <>
-                  <span className="text-xl text-rose">
-                    {formatPrice(product.salePrice, product.currency)}
-                  </span>
-                  <span className="text-base text-muted-foreground line-through">
-                    {formatPrice(product.price, product.currency)}
-                  </span>
+                  <PriceWithCurrency
+                    amount={product.salePrice}
+                    currency={product.currency}
+                    className="text-xl text-rose"
+                  />
+                  <PriceWithCurrency
+                    amount={product.price}
+                    currency={product.currency}
+                    className="text-base text-muted-foreground line-through"
+                  />
                 </>
               ) : (
-                <span className="text-xl text-silver">
-                  {formatPrice(product.price, product.currency)}
-                </span>
+                <PriceWithCurrency
+                  amount={product.price}
+                  currency={product.currency}
+                  className="text-xl text-silver"
+                />
               )}
             </div>
           </Reveal>
@@ -410,9 +416,11 @@ export function ProductView() {
                   <h3 className="mt-3 font-serif text-sm leading-tight text-primary transition-colors group-hover:text-rose">
                     {p.name}
                   </h3>
-                  <p className="mt-1 text-xs text-silver">
-                    {formatPrice(p.salePrice ?? p.price, p.currency)}
-                  </p>
+                  <PriceWithCurrency
+                    amount={p.salePrice ?? p.price}
+                    currency={p.currency}
+                    className="mt-1 block text-xs text-silver"
+                  />
                 </button>
               ))}
             </div>
