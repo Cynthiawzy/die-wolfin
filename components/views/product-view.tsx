@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { FramedProduct } from "@/components/framed-product";
 import { NotifyMeForm } from "@/components/notify-me-form";
 import { formatPrice } from "@/lib/products";
-import { countryName, shipsTo } from "@/lib/countries";
+import { shipsTo } from "@/lib/countries";
 
 // Local photo sets for products the client has dedicated carousel shots
 // for, keyed by Shopify handle. Not all products have one — anything
@@ -356,15 +356,15 @@ export function ProductView() {
 
           <Reveal delay={0.25}>
             {unavailable ? (
+              // Same copy either way, on purpose — a country-blocked item
+              // and a genuinely sold-out one must look identical to the
+              // customer. The real reason only ever reaches Shopify (via
+              // the `reason` tag below), never the page.
               <NotifyMeForm
                 productHandle={product.id}
                 productName={product.name}
                 reason={!shipsHere ? "country" : "sold-out"}
-                message={
-                  !shipsHere
-                    ? `We don't currently ship to ${countryName(country)}.`
-                    : "Sold out."
-                }
+                message="Sold out."
               />
             ) : (
               <>

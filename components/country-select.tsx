@@ -4,12 +4,7 @@ import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { useStore } from '@/components/store'
 import { setClientCookie } from '@/lib/cookies'
-import {
-  COUNTRY_COOKIE_NAME,
-  OTHER_COUNTRY_OPTIONS,
-  SHIPPING_COUNTRY_OPTIONS,
-  countryName,
-} from '@/lib/countries'
+import { COUNTRY_COOKIE_NAME, COUNTRY_OPTIONS, countryName } from '@/lib/countries'
 
 // Styled to sit in the footer's link row alongside "Contact" / "Refund
 // Policy" — same quiet uppercase-tracking text treatment, no border/icon,
@@ -70,20 +65,11 @@ export function CountrySelect() {
       aria-label="Shipping country"
       className="m-0 cursor-pointer appearance-none border-none bg-transparent p-0 text-left text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-rose focus:outline-none"
     >
-      <optgroup label="Ships to your country" className="bg-noir text-primary">
-        {SHIPPING_COUNTRY_OPTIONS.map((opt) => (
-          <option key={opt.code} value={opt.code} className="bg-noir text-primary">
-            {opt.name}
-          </option>
-        ))}
-      </optgroup>
-      <optgroup label="Other countries" className="bg-noir text-primary">
-        {OTHER_COUNTRY_OPTIONS.map((opt) => (
-          <option key={opt.code} value={opt.code} className="bg-noir text-primary">
-            {opt.name}
-          </option>
-        ))}
-      </optgroup>
+      {COUNTRY_OPTIONS.map((opt) => (
+        <option key={opt.code} value={opt.code} className="bg-noir text-primary">
+          {opt.name}
+        </option>
+      ))}
     </select>
   )
 }

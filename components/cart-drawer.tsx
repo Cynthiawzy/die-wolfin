@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, X } from 'lucide-react'
 import { useStore } from '@/components/store'
-import { formatPrice } from '@/lib/products'
+import { formatPriceWithCurrency } from '@/lib/products'
 
 // Local cart-thumbnail overrides, keyed by Shopify handle — same idea as
 // product-view.tsx's PRODUCT_GALLERIES. Anything absent here just falls
@@ -151,7 +151,7 @@ export function CartDrawer() {
                               </button>
                             </div>
                             <span className="font-sans text-sm text-silver">
-                              {formatPrice(line.totalAmount, line.currency)}
+                              {formatPriceWithCurrency(line.totalAmount, line.currency)}
                             </span>
                           </div>
                         </div>
@@ -169,7 +169,7 @@ export function CartDrawer() {
                     Subtotal · {cartCount} {cartCount === 1 ? 'piece' : 'pieces'}
                   </span>
                   <span className="text-xl text-primary">
-                    {formatPrice(subtotal, cartCurrency)}
+                    {formatPriceWithCurrency(subtotal, cartCurrency)}
                   </span>
                 </div>
                 <button

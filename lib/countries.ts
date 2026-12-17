@@ -59,17 +59,14 @@ function byName(a: CountryOption, b: CountryOption): number {
   return a.name.localeCompare(b.name)
 }
 
-export const SHIPPING_COUNTRY_OPTIONS: CountryOption[] = ALL_COUNTRY_CODES.filter((code) =>
-  shippingSet.has(code),
-)
-  .map((code) => ({ code, name: countryName(code) }))
-  .sort(byName)
-
-export const OTHER_COUNTRY_OPTIONS: CountryOption[] = ALL_COUNTRY_CODES.filter(
-  (code) => !shippingSet.has(code),
-)
-  .map((code) => ({ code, name: countryName(code) }))
-  .sort(byName)
+// Deliberately one flat, alphabetized list with no ships-to/doesn't-ship-to
+// split — the picker should read as "we ship everywhere." Which countries
+// actually ship stays an internal-only distinction, enforced on the product
+// page via `shipsTo` and never surfaced in this list's presentation.
+export const COUNTRY_OPTIONS: CountryOption[] = ALL_COUNTRY_CODES.map((code) => ({
+  code,
+  name: countryName(code),
+})).sort(byName)
 
 export const DEFAULT_COUNTRY = 'US'
 export const COUNTRY_COOKIE_NAME = 'country'

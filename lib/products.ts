@@ -75,3 +75,10 @@ export function formatPrice(n: number, currency: string): string {
     currencyDisplay: 'narrowSymbol',
   }).format(n)
 }
+
+// Same as formatPrice, with the ISO currency code spelled out alongside the
+// symbol (e.g. "$189.00 USD") — used on the bag, where a customer is about
+// to check out and the client wants the currency unambiguous.
+export function formatPriceWithCurrency(n: number, currency: string): string {
+  return `${formatPrice(n, currency)} ${currency}`
+}
