@@ -15,10 +15,19 @@ export function PriceWithCurrency({
   currency: string
   className: string
 }) {
+  // A strike applied only on the outer span is positioned using ITS font
+  // size — on the much smaller nested currency code, that fixed-height line
+  // lands near the bottom of the glyphs instead of through their middle.
+  // Re-specifying line-through on the inner span makes the browser compute
+  // its position from the small font's own metrics instead.
+  const strikethrough = className.includes('line-through')
+
   return (
     <span className={className}>
       {formatPrice(amount, currency)}{' '}
-      <span className="text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground">
+      <span
+        className={`text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground ${strikethrough ? 'line-through' : ''}`}
+      >
         {currency}
       </span>
     </span>
