@@ -6,7 +6,9 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import { useStore } from "@/components/store";
 import { Reveal } from "@/components/reveal";
 import { FramedProduct } from "@/components/framed-product";
+import { NotifyMeForm } from "@/components/notify-me-form";
 import { formatPrice } from "@/lib/products";
+import { countryName, shipsTo } from "@/lib/countries";
 
 // Local photo sets for products the client has dedicated carousel shots
 // for, keyed by Shopify handle. Not all products have one — anything
@@ -25,6 +27,7 @@ export function ProductView() {
     getProduct,
     products,
     viewProduct,
+    country,
   } = useStore();
   const product = selectedProductId ? getProduct(selectedProductId) : undefined;
 
@@ -78,11 +81,17 @@ export function ProductView() {
 
   const price = product.salePrice ?? product.price;
   const needsSize = !!product.sizes?.length;
-  const allSoldOut =
-    needsSize &&
-    product.sizes!.every(
-      (s) => product.variants.find((v) => v.size === s)?.available === false,
-    );
+  // Sized products: sold out once every size is. Single-variant products
+  // had no sold-out check at all before this — `needsSize` was false so
+  // `allSoldOut` was always false, leaving a genuinely out-of-stock product
+  // showing an always-enabled "Add to bag." This covers both.
+  const allSoldOut = needsSize
+    ? product.sizes!.every(
+        (s) => product.variants.find((v) => v.size === s)?.available === false,
+      )
+    : product.variants[0]?.available === false;
+  const shipsHere = shipsTo(country);
+  const unavailable = !shipsHere || allSoldOut;
   const ready = !needsSize || size;
   const relatedProducts = products.filter((p) => p.id !== product.id);
 
@@ -92,7 +101,7 @@ export function ProductView() {
     setActiveImage((i) => (i - 1 + gallery.length) % gallery.length);
 
   const handleAddToCart = () => {
-    if (allSoldOut) return;
+    if (unavailable) return;
     if (!ready) {
       setShowHint(true);
       return;
@@ -346,28 +355,34 @@ export function ProductView() {
           )}
 
           <Reveal delay={0.25}>
-            <motion.button
-              onClick={handleAddToCart}
-              disabled={allSoldOut}
-              data-cursor={allSoldOut ? undefined : "hover"}
-              whileTap={allSoldOut ? undefined : { scale: 0.98 }}
-              className={`group mt-10 flex w-full max-w-sm items-center justify-center gap-2 border py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] transition-colors ${
-                allSoldOut
-                  ? "cursor-not-allowed border-border bg-transparent text-muted-foreground"
-                  : "border-rose/60 bg-rose text-accent-foreground hover:bg-rose/90"
-              }`}
-            >
-              {!allSoldOut && <Plus className="h-3.5 w-3.5" />}
-              {allSoldOut
-                ? "Sold out"
-                : product.preorder
-                  ? "Reserve this piece"
-                  : "Add to bag"}
-            </motion.button>
-            {showHint && !allSoldOut && (
-              <p className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-rose">
-                Select a size to continue.
-              </p>
+            {unavailable ? (
+              <NotifyMeForm
+                productHandle={product.id}
+                productName={product.name}
+                reason={!shipsHere ? "country" : "sold-out"}
+                message={
+                  !shipsHere
+                    ? `We don't currently ship to ${countryName(country)}.`
+                    : "Sold out."
+                }
+              />
+            ) : (
+              <>
+                <motion.button
+                  onClick={handleAddToCart}
+                  data-cursor="hover"
+                  whileTap={{ scale: 0.98 }}
+                  className="group mt-10 flex w-full max-w-sm items-center justify-center gap-2 border border-rose/60 bg-rose py-4 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent-foreground transition-colors hover:bg-rose/90"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  {product.preorder ? "Reserve this piece" : "Add to bag"}
+                </motion.button>
+                {showHint && (
+                  <p className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-rose">
+                    Select a size to continue.
+                  </p>
+                )}
+              </>
             )}
           </Reveal>
         </div>
