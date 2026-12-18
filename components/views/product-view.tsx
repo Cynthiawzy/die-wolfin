@@ -372,6 +372,7 @@ export function ProductView() {
                 productHandle={product.id}
                 productName={product.name}
                 reason={!shipsHere ? "country" : "sold-out"}
+                country={country}
                 message="Sold out."
               />
             ) : (

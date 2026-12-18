@@ -40,6 +40,16 @@ export function shipsTo(code: string): boolean {
   return shippingSet.has(code)
 }
 
+const allCountryCodeSet: ReadonlySet<string> = new Set(ALL_COUNTRY_CODES)
+
+// Guards the country code submitted alongside a Notify Me signup (see
+// app/api/notify-me/route.ts) — it comes from the client's own cookie, so
+// this is the one place that confirms it's a real Shopify country code
+// before it gets written to Shopify as a tag.
+export function isValidCountryCode(code: string): boolean {
+  return allCountryCodeSet.has(code)
+}
+
 const displayNames = new Intl.DisplayNames(['en'], { type: 'region' })
 
 // Every code in ALL_COUNTRY_CODES is confirmed (at write time) to resolve a

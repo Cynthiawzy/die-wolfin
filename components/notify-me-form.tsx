@@ -7,11 +7,13 @@ export function NotifyMeForm({
   productHandle,
   productName,
   reason,
+  country,
   message,
 }: {
   productHandle: string
   productName: string
   reason: NotifyMeReason
+  country: string
   message: string
 }) {
   const [email, setEmail] = useState('')
@@ -25,7 +27,7 @@ export function NotifyMeForm({
       const res = await fetch('/api/notify-me', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, productHandle, reason }),
+        body: JSON.stringify({ email, productHandle, reason, country }),
       })
       if (!res.ok) throw new Error('request failed')
       setStatus('done')

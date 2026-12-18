@@ -133,21 +133,27 @@ export type NotifyMeSignup = {
   email: string
   productHandle: string
   reason: NotifyMeReason
+  country: string
 }
 
 // Finds-or-creates a Shopify Customer for `email` and tags it with
-// `notify:<productHandle>` plus `notify-reason:<reason>`, so the client can
-// search/count interested emails per product right in Shopify admin's
-// customer search (filter by tag) — no new app or dashboard needed. Merges
-// into existing tags rather than overwriting, and is a no-op if the
-// product's tag is already present (no duplicate signups).
+// `notify:<productHandle>`, `notify-reason:<reason>`, and
+// `notify-country:<code>` (whichever country the shopper had selected on
+// the site when they signed up — not a geolocation lookup, per the
+// client), so the client can search/count interested emails per product
+// — or per product and country — right in Shopify admin's customer search
+// (filter by tag), no new app or dashboard needed. Merges into existing
+// tags rather than overwriting, and is a no-op if the product's tag is
+// already present (no duplicate signups).
 export async function notifyMeSignup({
   email,
   productHandle,
   reason,
+  country,
 }: NotifyMeSignup): Promise<{ ok: true } | { ok: false; error: string }> {
   const productTag = `notify:${productHandle}`
   const reasonTag = `notify-reason:${reason}`
+  const countryTag = `notify-country:${country}`
 
   const found = await adminFetch<{
     customers: { edges: { node: { id: string; tags: string[] } }[] }
@@ -163,7 +169,7 @@ export async function notifyMeSignup({
     if (existing.tags.includes(productTag)) {
       return { ok: true } // already signed up for this product — no-op
     }
-    const tags = Array.from(new Set([...existing.tags, productTag, reasonTag]))
+    const tags = Array.from(new Set([...existing.tags, productTag, reasonTag, countryTag]))
     const result = await adminFetch<{
       customerUpdate: { userErrors: { field: string[]; message: string }[] }
     }>(CUSTOMER_UPDATE_MUTATION, { input: { id: existing.id, tags } })
@@ -177,7 +183,7 @@ export async function notifyMeSignup({
 
   const result = await adminFetch<{
     customerCreate: { userErrors: { field: string[]; message: string }[] }
-  }>(CUSTOMER_CREATE_MUTATION, { input: { email, tags: [productTag, reasonTag] } })
+  }>(CUSTOMER_CREATE_MUTATION, { input: { email, tags: [productTag, reasonTag, countryTag] } })
 
   const errors = result?.customerCreate.userErrors
   if (!result || (errors && errors.length > 0)) {
