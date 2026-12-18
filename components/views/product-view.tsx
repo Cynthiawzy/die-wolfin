@@ -8,6 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { FramedProduct } from "@/components/framed-product";
 import { NotifyMeForm } from "@/components/notify-me-form";
 import { PriceWithCurrency } from "@/components/price-with-currency";
+import { formatPrice } from "@/lib/products";
 import { shipsTo } from "@/lib/countries";
 
 // Local photo sets for products the client has dedicated carousel shots
@@ -276,11 +277,12 @@ export function ProductView() {
                     currency={product.currency}
                     className="text-xl text-rose"
                   />
-                  <PriceWithCurrency
-                    amount={product.price}
-                    currency={product.currency}
-                    className="text-base text-muted-foreground line-through"
-                  />
+                  {/* Client asked for the currency text to be dropped on
+                      just the crossed-out original price, unlike every
+                      other price on the site. */}
+                  <span className="text-base text-muted-foreground line-through">
+                    {formatPrice(product.price, product.currency)}
+                  </span>
                 </>
               ) : (
                 <PriceWithCurrency
