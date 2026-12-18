@@ -76,6 +76,16 @@ export function LandingView() {
           draggable={false}
           className="h-full w-full object-cover"
           style={{
+            // The source photo is portrait (1500×2000). On a wide desktop
+            // window, object-cover's default center crop scales it up
+            // enough to fit the width that only a thin horizontal band of
+            // the image's middle is visible — which happened to land on
+            // the wing/arm rather than the subject's face. Biasing the
+            // vertical anchor toward the top keeps the face in frame on
+            // wide screens; on portrait (mobile) viewports the image is
+            // cropped by width instead, where this has no effect at all,
+            // so mobile is unchanged.
+            objectPosition: '50% 25%',
             // The door leaves pivot at their outer edges, so as they swing
             // open, the frame geometry baked into that outer edge sweeps
             // inward with them — opening a sliver at the screen's left/right
