@@ -53,7 +53,9 @@ export function NotifyMeForm({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email"
             aria-label={`Get notified when ${productName} is available`}
-            className="min-w-0 flex-1 border-2 border-silver bg-transparent px-3 py-3 text-sm text-primary placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            // text-[16px], not text-sm — under 16px, iOS Safari auto-zooms
+            // the page in on focus and back out on blur.
+            className="min-w-0 flex-1 border-2 border-silver bg-transparent px-3 py-3 text-[16px] text-primary placeholder:text-muted-foreground focus:border-primary focus:outline-none"
           />
           <button
             type="submit"

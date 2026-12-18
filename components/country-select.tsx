@@ -83,7 +83,12 @@ export function CountrySelect() {
               }}
               placeholder="Search countries"
               aria-label="Search countries"
-              className="w-full bg-transparent text-sm text-primary placeholder:text-muted-foreground focus:outline-none"
+              // text-[16px] rather than text-sm: iOS Safari auto-zooms the
+              // whole page in on focus for any input under 16px, then zooms
+              // back out on blur — reading as the page "zooming in and out
+              // on its own." 16px is the threshold where it leaves zoom
+              // alone.
+              className="w-full bg-transparent text-[16px] text-primary placeholder:text-muted-foreground focus:outline-none"
             />
           </div>
           <div className="overflow-y-auto">
