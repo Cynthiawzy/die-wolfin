@@ -1,29 +1,92 @@
 // Shopify's Admin API — a separate, more powerful credential from the
 // public Storefront token in lib/shopify.ts. This file must only ever be
 // imported from a server-only context (a route handler), never from a
-// 'use client' component, since SHOPIFY_ADMIN_ACCESS_TOKEN deliberately has
-// no NEXT_PUBLIC_ prefix and must never reach the browser bundle.
+// 'use client' component, since neither credential below has a
+// NEXT_PUBLIC_ prefix and must never reach the browser bundle.
 const STORE_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN
-const ADMIN_TOKEN = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN
+const CLIENT_ID = process.env.SHOPIFY_ADMIN_CLIENT_ID
+const CLIENT_SECRET = process.env.SHOPIFY_ADMIN_CLIENT_SECRET
 const API_VERSION = '2025-10'
+
+// Apps created through Shopify's current "Dev Dashboard" flow (as opposed
+// to the old per-store "Develop apps" screen, closed to new apps since
+// Jan 2026) no longer hand out a static, manually-copyable Admin API
+// token — only a Client ID and Client Secret. A usable token has to be
+// exchanged for those via Shopify's Client Credentials Grant, and it
+// expires after 24 hours, so this caches it in memory and re-fetches
+// shortly before it actually expires rather than on every request. A
+// module-level cache is fine here: this file only ever runs server-side,
+// and a fresh one is picked up automatically on the next cold start.
+let cachedToken: { token: string; expiresAt: number } | null = null
+let pendingTokenFetch: Promise<string | null> | null = null
+
+const TOKEN_REFRESH_SAFETY_MARGIN_MS = 5 * 60 * 1000
+
+async function getAccessToken(): Promise<string | null> {
+  if (!STORE_DOMAIN || !CLIENT_ID || !CLIENT_SECRET) {
+    console.error(
+      'Shopify Admin API is not configured — set SHOPIFY_ADMIN_CLIENT_ID and SHOPIFY_ADMIN_CLIENT_SECRET in .env.local.',
+    )
+    return null
+  }
+
+  if (cachedToken && cachedToken.expiresAt - TOKEN_REFRESH_SAFETY_MARGIN_MS > Date.now()) {
+    return cachedToken.token
+  }
+
+  // Several requests can land while the cached token is stale at once —
+  // share one in-flight exchange instead of firing one per request.
+  if (pendingTokenFetch) return pendingTokenFetch
+
+  pendingTokenFetch = (async () => {
+    try {
+      const res = await fetch(`https://${STORE_DOMAIN}/admin/oauth/access_token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          client_id: CLIENT_ID,
+          client_secret: CLIENT_SECRET,
+          grant_type: 'client_credentials',
+        }),
+        cache: 'no-store',
+      })
+      const json = await res.json()
+      if (!res.ok || !json.access_token) {
+        // shop_not_permitted here specifically means the app and store
+        // aren't in the same Shopify organization — the one real
+        // precondition this grant has.
+        console.error('Shopify token exchange failed:', json)
+        return null
+      }
+      cachedToken = {
+        token: json.access_token as string,
+        expiresAt: Date.now() + (Number(json.expires_in) || 86400) * 1000,
+      }
+      return cachedToken.token
+    } catch (err) {
+      console.error('Shopify token exchange request failed:', err)
+      return null
+    } finally {
+      pendingTokenFetch = null
+    }
+  })()
+
+  return pendingTokenFetch
+}
 
 async function adminFetch<T>(
   query: string,
   variables?: Record<string, unknown>,
 ): Promise<T | null> {
-  if (!STORE_DOMAIN || !ADMIN_TOKEN) {
-    console.error(
-      'Shopify Admin API is not configured — set SHOPIFY_ADMIN_ACCESS_TOKEN in .env.local.',
-    )
-    return null
-  }
+  const token = await getAccessToken()
+  if (!STORE_DOMAIN || !token) return null
 
   try {
     const res = await fetch(`https://${STORE_DOMAIN}/admin/api/${API_VERSION}/graphql.json`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Shopify-Access-Token': ADMIN_TOKEN,
+        'X-Shopify-Access-Token': token,
       },
       body: JSON.stringify({ query, variables }),
       cache: 'no-store',
