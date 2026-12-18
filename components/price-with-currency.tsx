@@ -18,15 +18,19 @@ export function PriceWithCurrency({
   // A strike applied only on the outer span is positioned using ITS font
   // size — on the much smaller nested currency code, that fixed-height line
   // lands near the bottom of the glyphs instead of through their middle.
-  // Re-specifying line-through on the inner span makes the browser compute
-  // its position from the small font's own metrics instead.
+  // Re-specifying line-through on the inner span fixes the position, but the
+  // outer span's own strike still paints straight through the nested box on
+  // top of it (a line-through line isn't suppressed by a descendant also
+  // setting one), which read as a second, lower line. `inline-block` gives
+  // the currency code its own atomic box that the outer line-through can't
+  // draw across, leaving only the inner, correctly-centered one.
   const strikethrough = className.includes('line-through')
 
   return (
     <span className={className}>
       {formatPrice(amount, currency)}{' '}
       <span
-        className={`text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground ${strikethrough ? 'line-through' : ''}`}
+        className={`text-[0.6em] font-sans tracking-[0.15em] text-muted-foreground ${strikethrough ? 'inline-block line-through' : ''}`}
       >
         {currency}
       </span>
