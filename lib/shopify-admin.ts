@@ -106,7 +106,7 @@ async function adminFetch<T>(
 const FIND_CUSTOMER_QUERY = `
   query FindCustomer($query: String!) {
     customers(first: 1, query: $query) {
-      edges { node { id tags } }
+      edges { node { id tags defaultAddress { id } } }
     }
   }
 `
@@ -114,6 +114,7 @@ const FIND_CUSTOMER_QUERY = `
 const CUSTOMER_CREATE_MUTATION = `
   mutation CustomerCreate($input: CustomerInput!) {
     customerCreate(input: $input) {
+      customer { id }
       userErrors { field message }
     }
   }
@@ -122,6 +123,20 @@ const CUSTOMER_CREATE_MUTATION = `
 const CUSTOMER_UPDATE_MUTATION = `
   mutation CustomerUpdate($input: CustomerInput!) {
     customerUpdate(input: $input) {
+      userErrors { field message }
+    }
+  }
+`
+
+// Customer addresses live on a separate mutation from CustomerInput in the
+// current Admin API — there's no "addresses" field on customerCreate/
+// customerUpdate to set alongside tags. Only ever called with just a
+// country (no street/city — we don't have that), which is still enough
+// for Shopify admin's customer list to show a location instead of a blank
+// one. setAsDefault makes it the one that list actually reads from.
+const CUSTOMER_ADDRESS_CREATE_MUTATION = `
+  mutation CustomerAddressCreate($customerId: ID!, $address: MailingAddressInput!) {
+    customerAddressCreate(customerId: $customerId, address: $address, setAsDefault: true) {
       userErrors { field message }
     }
   }
@@ -136,6 +151,29 @@ export type NotifyMeSignup = {
   country: string
 }
 
+// Best-effort only — the tag above is the authoritative "they signed up
+// from X" record. This just makes Shopify admin's customer list show a
+// location instead of a blank one, so it's never allowed to fail the
+// signup itself, and it never overwrites a customer's existing address
+// (e.g. a real one from a past order or Shop Pay) with this country-only
+// placeholder.
+async function setCountryAsDefaultAddress(customerId: string, country: string): Promise<void> {
+  const result = await adminFetch<{
+    customerAddressCreate: { userErrors: { field: string[]; message: string }[] }
+  }>(CUSTOMER_ADDRESS_CREATE_MUTATION, {
+    customerId,
+    address: { countryCode: country },
+  })
+
+  const errors = result?.customerAddressCreate.userErrors
+  if (!result || (errors && errors.length > 0)) {
+    console.error(
+      'Failed to set notify-me country as customer address:',
+      errors ?? 'Shopify Admin API request failed.',
+    )
+  }
+}
+
 // Finds-or-creates a Shopify Customer for `email` and tags it with
 // `notify:<productHandle>`, `notify-reason:<reason>`, and
 // `notify-country:<code>` (whichever country the shopper had selected on
@@ -144,7 +182,9 @@ export type NotifyMeSignup = {
 // — or per product and country — right in Shopify admin's customer search
 // (filter by tag), no new app or dashboard needed. Merges into existing
 // tags rather than overwriting, and is a no-op if the product's tag is
-// already present (no duplicate signups).
+// already present (no duplicate signups). Also sets that country as the
+// customer's default address (country only) if they don't already have
+// one, so it shows up as a Location in Shopify admin's customer list too.
 export async function notifyMeSignup({
   email,
   productHandle,
@@ -156,7 +196,7 @@ export async function notifyMeSignup({
   const countryTag = `notify-country:${country}`
 
   const found = await adminFetch<{
-    customers: { edges: { node: { id: string; tags: string[] } }[] }
+    customers: { edges: { node: { id: string; tags: string[]; defaultAddress: { id: string } | null } }[] }
   }>(FIND_CUSTOMER_QUERY, { query: `email:${email}` })
 
   if (found === null) {
@@ -166,6 +206,10 @@ export async function notifyMeSignup({
   const existing = found.customers.edges[0]?.node
 
   if (existing) {
+    if (!existing.defaultAddress) {
+      await setCountryAsDefaultAddress(existing.id, country)
+    }
+
     if (existing.tags.includes(productTag)) {
       return { ok: true } // already signed up for this product — no-op
     }
@@ -182,12 +226,21 @@ export async function notifyMeSignup({
   }
 
   const result = await adminFetch<{
-    customerCreate: { userErrors: { field: string[]; message: string }[] }
+    customerCreate: {
+      customer: { id: string } | null
+      userErrors: { field: string[]; message: string }[]
+    }
   }>(CUSTOMER_CREATE_MUTATION, { input: { email, tags: [productTag, reasonTag, countryTag] } })
 
   const errors = result?.customerCreate.userErrors
   if (!result || (errors && errors.length > 0)) {
     return { ok: false, error: errors?.[0]?.message ?? 'Failed to create customer.' }
   }
+
+  const newCustomerId = result.customerCreate.customer?.id
+  if (newCustomerId) {
+    await setCountryAsDefaultAddress(newCustomerId, country)
+  }
+
   return { ok: true }
 }
