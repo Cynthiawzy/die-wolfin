@@ -1,28 +1,17 @@
 'use client'
 
-import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { EnterChrome } from '@/components/enter-chrome'
-import './closet-charms.css'
+import { InstagramEmbed } from '@/components/instagram-embed'
+
+// Client-provided reel to try in place of the category bubbles — swap this
+// if she sends a different one to test.
+const HERO_REEL_URL = 'https://www.instagram.com/reel/DhMr6mEhHNA/'
 
 export function ClosetView() {
-  const { viewProduct, reducedMotion } = useStore()
-
-  // Staggers each bubble's own fade-up as the grid scrolls into view,
-  // rather than one Reveal around the whole grid — a wrapping div per
-  // bubble would stop being a direct grid child, breaking the wide Sets
-  // item's grid-column:1/-1 rule, which only applies to direct children.
-  const bubbleReveal = (delay: number) =>
-    reducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 28 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-80px' },
-          transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
-        }
+  const { viewProduct } = useStore()
 
   return (
     <div className="relative overflow-hidden">
@@ -70,174 +59,14 @@ export function ClosetView() {
         </div>
       </section>
 
-      {/* Category tiles — hanging display */}
-      <section id="shop-pieces" className="relative overflow-hidden pt-28 pb-6">
-        {/* Client-requested redesign: a plain 2-column grid of speech
-            bubbles (paired, with the odd one out centered on its own row),
-            replacing the hanging-from-chains scatter display — on both
-            desktop and mobile, per the reference. Still using the current
-            five bubble images as placeholders; swap the src/alt pairs below
-            once the client's new artwork is in. */}
-        <div className="hc-grid-stage" aria-label="Category display">
-          <div className="hc-grid">
-            <motion.button
-              {...bubbleReveal(0)}
-              onClick={() => viewProduct('corset-coming-soon')}
-              data-cursor="hover"
-              className="hc-grid-item"
-              style={
-                {
-                  ['--hc-ai-mask' as string]: "url('/images/Glossy Corset Tops Fashion Tag (transparent).webp')",
-                  ['--hc-item-scale' as string]: 0.75,
-                } as CSSProperties
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Glossy Corset Tops Fashion Tag (transparent).webp"
-                alt="Tops"
-                className="hc-ai-bubble"
-                loading="lazy"
-              />
-              <span
-                aria-hidden="true"
-                className="hc-heading-label"
-                style={
-                  {
-                    ['--hc-label-x' as string]: '73.5%',
-                    ['--hc-label-y' as string]: '47.9%',
-                    ['--hc-label-size' as string]: '9.05cqw',
-                  } as CSSProperties
-                }
-              >
-                Tops
-              </span>
-            </motion.button>
-
-            <motion.button
-              {...bubbleReveal(0.08)}
-              onClick={() => viewProduct('slip-dress')}
-              data-cursor="hover"
-              className="hc-grid-item"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/One Piece Fashion Sticker (no subtext).webp')" } as CSSProperties}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/One Piece Fashion Sticker (no subtext).webp"
-                alt="One Piece"
-                className="hc-ai-bubble"
-                style={{ transform: 'translateY(13.4px)' }}
-                loading="lazy"
-              />
-              <span
-                aria-hidden="true"
-                className="hc-heading-label"
-                style={
-                  {
-                    ['--hc-label-x' as string]: '71%',
-                    ['--hc-label-y' as string]: '56.8%',
-                    ['--hc-label-size' as string]: '6.78cqw',
-                  } as CSSProperties
-                }
-              >
-                One Piece
-              </span>
-            </motion.button>
-
-            <motion.button
-              {...bubbleReveal(0.16)}
-              onClick={() => viewProduct('leather-jacket')}
-              data-cursor="hover"
-              className="hc-grid-item"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/Jackets_ Second Skin, Built to Armour (no subtext).webp')" } as CSSProperties}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Jackets_ Second Skin, Built to Armour (no subtext).webp"
-                alt="Jackets"
-                className="hc-ai-bubble"
-                style={{ transform: 'translateY(1.7px)' }}
-                loading="lazy"
-              />
-              <span
-                aria-hidden="true"
-                className="hc-heading-label"
-                style={
-                  {
-                    ['--hc-label-x' as string]: '72.5%',
-                    ['--hc-label-y' as string]: '57.4%',
-                    ['--hc-label-size' as string]: '6.78cqw',
-                  } as CSSProperties
-                }
-              >
-                Jackets
-              </span>
-            </motion.button>
-
-            <motion.button
-              {...bubbleReveal(0.24)}
-              onClick={() => viewProduct('leather-pants')}
-              data-cursor="hover"
-              className="hc-grid-item"
-              style={
-                {
-                  ['--hc-ai-mask' as string]: "url('/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).webp')",
-                  ['--hc-item-scale' as string]: 0.798,
-                } as CSSProperties
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Fashion BOTTOMS Tag with Flared Cargo Pants (no subtext).webp"
-                alt="Bottoms"
-                className="hc-ai-bubble"
-                loading="lazy"
-              />
-              <span
-                aria-hidden="true"
-                className="hc-heading-label"
-                style={
-                  {
-                    ['--hc-label-x' as string]: '66%',
-                    ['--hc-label-y' as string]: '50%',
-                    ['--hc-label-size' as string]: '8.5cqw',
-                  } as CSSProperties
-                }
-              >
-                Bottoms
-              </span>
-            </motion.button>
-
-            <motion.button
-              {...bubbleReveal(0.32)}
-              onClick={() => viewProduct('bodysuit')}
-              data-cursor="hover"
-              className="hc-grid-item hc-grid-item-wide"
-              style={{ ['--hc-ai-mask' as string]: "url('/images/Gothic Fashion Sets Pendant Badge (no subtext).webp')" } as CSSProperties}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Gothic Fashion Sets Pendant Badge (no subtext).webp"
-                alt="Sets"
-                className="hc-ai-bubble"
-                loading="lazy"
-              />
-              <span
-                aria-hidden="true"
-                className="hc-heading-label"
-                style={
-                  {
-                    ['--hc-label-x' as string]: '67.2%',
-                    ['--hc-label-y' as string]: '57.3%',
-                    ['--hc-label-size' as string]: '6.78cqw',
-                  } as CSSProperties
-                }
-              >
-                Sets
-              </span>
-            </motion.button>
-          </div>
-        </div>
+      {/* Preview: client's reel in place of the category bubbles, styled
+          after the reference site's bottom video block (full-width, black
+          background, centered). Instagram's own embed.js renders the
+          actual player async once this mounts. */}
+      <section className="relative overflow-hidden bg-noir py-16">
+        <Reveal>
+          <InstagramEmbed url={HERO_REEL_URL} className="flex justify-center px-5" />
+        </Reveal>
       </section>
     </div>
   )
