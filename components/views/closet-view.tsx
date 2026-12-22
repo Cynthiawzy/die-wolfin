@@ -66,6 +66,13 @@ export function ClosetView() {
       <section className="relative overflow-hidden bg-noir py-16">
         <Reveal>
           <InstagramEmbed url={HERO_REEL_URL} className="flex justify-center px-5" />
+          <button
+            onClick={() => viewProduct('leather-jacket')}
+            data-cursor="hover"
+            className="mx-auto mt-4 block text-center text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
+          >
+            The Dollmoire Leather Jacket
+          </button>
         </Reveal>
       </section>
     </div>
