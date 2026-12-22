@@ -69,7 +69,7 @@ export function ClosetView() {
           <button
             onClick={() => viewProduct('leather-jacket')}
             data-cursor="hover"
-            className="mx-auto mt-4 block text-center text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
+            className="mx-auto mt-4 block text-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
           >
             The Dollmoire Leather Jacket
           </button>
