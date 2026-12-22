@@ -33,6 +33,7 @@ export function HeroVideo({
           src={src}
           poster={poster}
           playsInline
+          preload="none"
           controls={playing}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
