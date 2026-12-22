@@ -4,11 +4,7 @@ import { motion } from 'framer-motion'
 import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { EnterChrome } from '@/components/enter-chrome'
-import { InstagramEmbed } from '@/components/instagram-embed'
-
-// Client-provided reel to try in place of the category bubbles — swap this
-// if she sends a different one to test.
-const HERO_REEL_URL = 'https://www.instagram.com/reel/DhMr6mEhHNA/'
+import { HeroVideo } from '@/components/hero-video'
 
 export function ClosetView() {
   const { viewProduct } = useStore()
@@ -59,13 +55,19 @@ export function ClosetView() {
         </div>
       </section>
 
-      {/* Preview: client's reel in place of the category bubbles, styled
-          after the reference site's bottom video block (full-width, black
-          background, centered). Instagram's own embed.js renders the
-          actual player async once this mounts. */}
+      {/* Preview: client's reel (self-hosted — she asked to drop the
+          Instagram embed once she saw it always carries Instagram's own
+          header/footer chrome, which can't be stripped from a cross-origin
+          embed) in place of the category bubbles, styled after the
+          reference site's bottom video block: full-width, black
+          background, centered, paused on a poster with a play button. */}
       <section className="relative overflow-hidden bg-noir py-16">
         <Reveal>
-          <InstagramEmbed url={HERO_REEL_URL} className="flex justify-center px-5" />
+          <HeroVideo
+            src="/videos/leather-jacket-reel.mp4"
+            poster="/images/leather-jacket-reel-poster.webp"
+            className="flex justify-center px-5"
+          />
           <button
             onClick={() => viewProduct('leather-jacket')}
             data-cursor="hover"
