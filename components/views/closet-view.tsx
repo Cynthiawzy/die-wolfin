@@ -55,23 +55,25 @@ export function ClosetView() {
         </div>
       </section>
 
-      {/* Preview: client's reel (self-hosted — she asked to drop the
-          Instagram embed once she saw it always carries Instagram's own
-          header/footer chrome, which can't be stripped from a cross-origin
-          embed) in place of the category bubbles, styled after the
-          reference site's bottom video block: full-width, black
-          background, centered, paused on a poster with a play button. */}
+      {/* v2: client swapped in a new, landscape video and asked for it to
+          autoplay (muted — see HeroVideo) once scrolled into view, sized
+          edge-to-edge like the reference's full-bleed video block rather
+          than the previous version's narrower centered column. */}
       <section className="relative overflow-hidden bg-noir py-16">
         <Reveal>
+          {/* Edge-to-edge at the mobile width the client's reference
+              screenshot showed; capped and centered from sm: up so it
+              doesn't balloon into a near-fullscreen band on desktop, which
+              her reference (a phone screenshot) never spoke to either way. */}
           <HeroVideo
-            src="/videos/leather-jacket-reel.mp4"
-            poster="/images/leather-jacket-reel-poster.webp"
-            className="flex justify-center px-5"
+            src="/videos/hero-reel-2.mp4"
+            poster="/images/hero-reel-2-poster.webp"
+            className="sm:mx-auto sm:max-w-3xl sm:px-5"
           />
           <button
             onClick={() => viewProduct('leather-jacket')}
             data-cursor="hover"
-            className="mx-auto mt-4 block text-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
+            className="mx-auto mt-4 block px-5 text-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
           >
             The Dollmoire Leather Jacket
           </button>
