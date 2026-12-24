@@ -4,11 +4,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // A swipeable lookbook carousel modeled on the client's reference (Louis
-// Vuitton's "City Guide" card stack): tall rounded cards, a circular
-// emblem straddling the top edge, and a bottom-left caption. Built as a
-// native horizontal scroll-snap track (no new carousel dependency) so it
-// gets free momentum scrolling and touch support on mobile; the active
-// index is derived from scroll position for the dots/counter and arrows.
+// Vuitton's "City Guide" card stack): one tall rounded card in view at a
+// time — swiping fully replaces it rather than peeking the neighbor —
+// with a bottom-left caption. Built as a native horizontal scroll-snap
+// track (no new carousel dependency) so it gets free momentum scrolling
+// and touch support on mobile; the active index is derived from scroll
+// position for the dots/counter and arrows. The card itself is exactly
+// as wide as this component's own (capped) box, so there's no sliver of
+// the next/previous card visible at the edges.
 export function ArchiveCarousel({
   images,
   caption,
@@ -59,15 +62,15 @@ export function ArchiveCarousel({
   }, [])
 
   return (
-    <div className="relative">
+    <div className="relative mx-auto w-full max-w-sm px-5 sm:max-w-md sm:px-8">
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((src, i) => (
           <div
             key={src}
-            className="relative aspect-[3/4] w-[78vw] shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir sm:w-[320px]"
+            className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
