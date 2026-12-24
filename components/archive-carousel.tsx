@@ -79,7 +79,7 @@ export function ArchiveCarousel({
             onClick={onCaptionClick}
             data-cursor="hover"
             aria-label={caption}
-            className="group relative block aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir text-left"
+            className="relative block aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir text-left"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -110,9 +110,9 @@ export function ArchiveCarousel({
 
             <div className="absolute inset-x-0 bottom-0 p-5">
               <p className="text-[0.65rem] uppercase tracking-[0.22em] text-rose">Discover</p>
-              {/* No underline — the whole card is the link now, not just
-                  this caption. */}
-              <span className="mt-1 block font-gothic text-xl leading-tight text-primary transition-colors group-hover:text-rose sm:text-2xl">
+              {/* No underline, no hover color change — the whole card is
+                  the link now, not just this caption. */}
+              <span className="mt-1 block font-gothic text-xl leading-tight text-primary sm:text-2xl">
                 {caption}
               </span>
             </div>
