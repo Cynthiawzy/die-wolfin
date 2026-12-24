@@ -23,6 +23,10 @@ export function ArchiveCarousel({
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  // The "1 / 5" counter stays hidden until someone actually moves through
+  // the carousel (swipe, arrow, or dot) — per the client's request that it
+  // not show up front, only once they've started scrolling the photos.
+  const [hasInteracted, setHasInteracted] = useState(false)
 
   const scrollToIndex = useCallback((index: number) => {
     const track = trackRef.current
@@ -37,6 +41,7 @@ export function ArchiveCarousel({
     if (!track) return
     let raf = 0
     const onScroll = () => {
+      setHasInteracted(true)
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const cards = Array.from(track.children) as HTMLElement[]
@@ -68,9 +73,13 @@ export function ArchiveCarousel({
         className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((src, i) => (
-          <div
+          <button
             key={src}
-            className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir"
+            type="button"
+            onClick={onCaptionClick}
+            data-cursor="hover"
+            aria-label={caption}
+            className="group relative block aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-noir text-left"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -88,22 +97,26 @@ export function ArchiveCarousel({
               }}
             />
 
-            {/* Counter pill, top-right — matches the reference's "2 / 9". */}
-            <div className="absolute right-3 top-3 rounded-full bg-noir/60 px-2.5 py-1 text-[0.6rem] tabular-nums tracking-[0.1em] text-primary backdrop-blur-sm">
+            {/* Counter pill, top-right — matches the reference's "2 / 9".
+                Stays invisible until the visitor interacts (see
+                hasInteracted above), then fades in. */}
+            <div
+              className={`absolute right-3 top-3 rounded-full bg-noir/60 px-2.5 py-1 text-[0.6rem] tabular-nums tracking-[0.1em] text-primary backdrop-blur-sm transition-opacity duration-500 ${
+                hasInteracted ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
               {i + 1} / {images.length}
             </div>
 
             <div className="absolute inset-x-0 bottom-0 p-5">
               <p className="text-[0.65rem] uppercase tracking-[0.22em] text-rose">Discover</p>
-              <button
-                onClick={onCaptionClick}
-                data-cursor="hover"
-                className="mt-1 block font-gothic text-xl leading-tight text-primary underline decoration-primary/50 underline-offset-4 transition-colors hover:text-rose hover:decoration-rose sm:text-2xl"
-              >
+              {/* No underline — the whole card is the link now, not just
+                  this caption. */}
+              <span className="mt-1 block font-gothic text-xl leading-tight text-primary transition-colors group-hover:text-rose sm:text-2xl">
                 {caption}
-              </button>
+              </span>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
