@@ -54,7 +54,13 @@ export function CountrySelect() {
   }
 
   return (
-    <div ref={containerRef} className="relative">
+    // flex (not the plain block default) so the trigger button sits inside
+    // a flex formatting context instead of an inline one — otherwise the
+    // button's own smaller line-height doesn't set this div's height; an
+    // invisible "strut" sized off the *inherited* (larger, default) font
+    // metrics does, baseline-aligning the button a couple pixels below
+    // center and out of line with "Contact" / "Refund Policy" next to it.
+    <div ref={containerRef} className="relative flex items-center">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
