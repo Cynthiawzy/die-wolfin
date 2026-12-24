@@ -73,13 +73,6 @@ export function ClosetView() {
             poster="/images/hero-reel-2-poster.webp"
             className="sm:mx-auto sm:max-w-3xl sm:px-5"
           />
-          <button
-            onClick={() => viewProduct('leather-jacket')}
-            data-cursor="hover"
-            className="mx-auto mt-4 block px-5 text-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-rose"
-          >
-            The Dollmoire Leather Jacket
-          </button>
         </Reveal>
       </section>
 
