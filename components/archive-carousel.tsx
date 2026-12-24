@@ -85,12 +85,6 @@ export function ArchiveCarousel({
               }}
             />
 
-            {/* Circular emblem, straddling the card's top edge — the
-                counterpart to the reference's circular logo badge. */}
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-              <Emblem />
-            </div>
-
             {/* Counter pill, top-right — matches the reference's "2 / 9". */}
             <div className="absolute right-3 top-3 rounded-full bg-noir/60 px-2.5 py-1 text-[0.6rem] tabular-nums tracking-[0.1em] text-primary backdrop-blur-sm">
               {i + 1} / {images.length}
@@ -146,26 +140,5 @@ export function ArchiveCarousel({
         ))}
       </div>
     </div>
-  )
-}
-
-// A small circular text-ring emblem built in plain SVG — no extra image
-// asset, and themes with the site's existing color tokens.
-function Emblem() {
-  return (
-    <svg width="64" height="64" viewBox="0 0 64 64" className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-      <circle cx="32" cy="32" r="31" fill="var(--noir)" stroke="var(--rose)" strokeWidth="1" />
-      <circle cx="32" cy="32" r="26" fill="none" stroke="var(--primary)" strokeOpacity="0.35" strokeWidth="0.5" />
-      <path id="emblem-ring" d="M 32,6 A 26,26 0 1,1 31.9,6" fill="none" />
-      <text className="fill-primary" fontSize="6.2" letterSpacing="2.2">
-        <textPath href="#emblem-ring" startOffset="2%">
-          ATELIER · DOLLMOIRE ·
-        </textPath>
-      </text>
-      <path
-        d="M32 22 L34.2 29.8 L42 32 L34.2 34.2 L32 42 L29.8 34.2 L22 32 L29.8 29.8 Z"
-        className="fill-rose"
-      />
-    </svg>
   )
 }
