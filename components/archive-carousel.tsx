@@ -23,10 +23,12 @@ export function ArchiveCarousel({
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
-  // The "1 / 5" counter stays hidden until someone actually moves through
-  // the carousel (swipe, arrow, or dot) — per the client's request that it
-  // not show up front, only once they've started scrolling the photos.
-  const [hasInteracted, setHasInteracted] = useState(false)
+  // The "1 / 5" counter stays hidden by default, briefly flashes in
+  // whenever the visitor moves through the carousel (swipe, arrow, or
+  // dot), then fades back out after a beat — rather than staying on
+  // screen once shown.
+  const [showCounter, setShowCounter] = useState(false)
+  const hideCounterTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const scrollToIndex = useCallback((index: number) => {
     const track = trackRef.current
@@ -41,7 +43,9 @@ export function ArchiveCarousel({
     if (!track) return
     let raf = 0
     const onScroll = () => {
-      setHasInteracted(true)
+      setShowCounter(true)
+      if (hideCounterTimeout.current) clearTimeout(hideCounterTimeout.current)
+      hideCounterTimeout.current = setTimeout(() => setShowCounter(false), 1200)
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const cards = Array.from(track.children) as HTMLElement[]
@@ -63,6 +67,7 @@ export function ArchiveCarousel({
     return () => {
       track.removeEventListener('scroll', onScroll)
       cancelAnimationFrame(raf)
+      if (hideCounterTimeout.current) clearTimeout(hideCounterTimeout.current)
     }
   }, [])
 
@@ -98,11 +103,11 @@ export function ArchiveCarousel({
             />
 
             {/* Counter pill, top-right — matches the reference's "2 / 9".
-                Stays invisible until the visitor interacts (see
-                hasInteracted above), then fades in. */}
+                Flashes in on each interaction, then fades back out (see
+                showCounter above), rather than staying on screen. */}
             <div
               className={`absolute right-3 top-3 rounded-full bg-noir/60 px-2.5 py-1 text-[0.6rem] tabular-nums tracking-[0.1em] text-primary backdrop-blur-sm transition-opacity duration-500 ${
-                hasInteracted ? 'opacity-100' : 'opacity-0'
+                showCounter ? 'opacity-100' : 'opacity-0'
               }`}
             >
               {i + 1} / {images.length}
