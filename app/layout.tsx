@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Playfair_Display, Inter, Italiana } from 'next/font/google'
+import { Playfair_Display, Inter, Italiana, Pirata_One } from 'next/font/google'
 import { CookieConsent } from '@/components/cookie-consent'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import './globals.css'
@@ -29,6 +29,16 @@ const italiana = Italiana({
   display: 'swap',
 })
 
+// A readable blackletter face, used sparingly (the Archive carousel's
+// product link) to echo the gothic wordmark logo without dropping into
+// an unreadable traditional Fraktur.
+const pirataOne = Pirata_One({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-pirata',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'ATELIER DOLLMOIRE',
   description:
@@ -49,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background ${playfair.variable} ${inter.variable} ${italiana.variable}`}
+      className={`bg-background ${playfair.variable} ${inter.variable} ${italiana.variable} ${pirataOne.variable}`}
     >
       <body className="antialiased">
         {GA_MEASUREMENT_ID && (

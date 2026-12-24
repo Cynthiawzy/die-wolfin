@@ -5,6 +5,9 @@ import { useStore } from '@/components/store'
 import { Reveal } from '@/components/reveal'
 import { EnterChrome } from '@/components/enter-chrome'
 import { HeroVideo } from '@/components/hero-video'
+import { ArchiveCarousel } from '@/components/archive-carousel'
+
+const ARCHIVE_IMAGES = [1, 2, 3, 4, 5].map((n) => `/images/archive-${n}.webp`)
 
 export function ClosetView() {
   const { viewProduct } = useStore()
@@ -77,6 +80,22 @@ export function ClosetView() {
           >
             The Dollmoire Leather Jacket
           </button>
+        </Reveal>
+      </section>
+
+      {/* "The Archive" — a lookbook carousel for the leather jacket, styled
+          after the client's reference (a circular badge straddling each
+          card, a "Discover" eyebrow, and a caption that links out). */}
+      <section className="relative overflow-hidden bg-noir pb-20 pt-4">
+        <Reveal>
+          <h2 className="mb-8 px-5 font-serif text-[clamp(1.75rem,4vw,2.75rem)] tracking-tight text-primary sm:px-8">
+            The Archive
+          </h2>
+          <ArchiveCarousel
+            images={ARCHIVE_IMAGES}
+            caption="The Dollmoire Leather Jacket"
+            onCaptionClick={() => viewProduct('leather-jacket')}
+          />
         </Reveal>
       </section>
     </div>
