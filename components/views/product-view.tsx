@@ -321,7 +321,13 @@ export function ProductView() {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes!.map((s) => {
+                    // Country-blocked visitors see every size crossed out
+                    // too, not just genuinely out-of-stock ones — same
+                    // reasoning as the Notify Me copy above: it should
+                    // look identical to a real sell-out, not reveal that
+                    // the block is about their country rather than stock.
                     const soldOut =
+                      unavailable ||
                       product.variants.find((v) => v.size === s)?.available === false;
                     return (
                       <button
