@@ -31,7 +31,7 @@ const ALL_COUNTRY_CODES = [
 // default currency), but product pages treat it as unavailable — see
 // `shipsTo` below. Update this one list when a new country actually ships.
 export const SHIPPING_COUNTRIES: readonly string[] = [
-  'US', 'CA', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'PL', 'AU', 'CN', 'JP', 'KR',
+  'US', 'CA', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'PL', 'AU', 'CN', 'JP', 'KR', 'SG',
 ]
 
 const shippingSet = new Set(SHIPPING_COUNTRIES)
