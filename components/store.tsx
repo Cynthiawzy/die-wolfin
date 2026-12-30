@@ -24,7 +24,14 @@ import {
   type ShopifyCart,
 } from '@/lib/shopify'
 
-export type View = 'landing' | 'closet' | 'shop' | 'product' | 'contact' | 'refund-policy'
+export type View =
+  | 'landing'
+  | 'closet'
+  | 'shop'
+  | 'product'
+  | 'contact'
+  | 'refund-policy'
+  | 'tops'
 
 const CART_ID_STORAGE_KEY = 'dollmoire_cart_id'
 

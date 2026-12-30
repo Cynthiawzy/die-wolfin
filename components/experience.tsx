@@ -10,6 +10,7 @@ import { ShopView } from '@/components/views/shop-view'
 import { ProductView } from '@/components/views/product-view'
 import { ContactView } from '@/components/views/contact-view'
 import { RefundPolicyView } from '@/components/views/refund-policy-view'
+import { TopsView } from '@/components/views/tops-view'
 import { SiteFooter } from '@/components/site-footer'
 import type { Product } from '@/lib/products'
 
@@ -30,6 +31,7 @@ function ViewRouter() {
         {view === 'product' && <ProductView />}
         {view === 'contact' && <ContactView />}
         {view === 'refund-policy' && <RefundPolicyView />}
+        {view === 'tops' && <TopsView />}
       </div>
       {view !== 'landing' && <SiteFooter />}
     </main>
