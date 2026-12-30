@@ -30,7 +30,7 @@ export function SiteNav() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-x-0 top-0 z-[60]"
         >
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-noir via-noir/80 to-transparent" />
+          <div className="absolute inset-0 -z-10 bg-noir" />
           <nav className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
             <div className="flex shrink-0 items-center">
               <button
