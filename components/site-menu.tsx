@@ -74,7 +74,7 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
             </div>
 
             {panel === 'root' ? (
-              <nav className="flex flex-1 flex-col justify-center gap-0 px-6">
+              <nav className="flex flex-1 flex-col gap-0 px-6 pt-4">
                 <button
                   onClick={() => {
                     onClose()
