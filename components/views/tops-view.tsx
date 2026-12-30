@@ -21,7 +21,7 @@ export function TopsView() {
       </Reveal>
 
       <Reveal delay={0.05}>
-        <p className="text-center text-[0.65rem] uppercase tracking-[0.35em] text-rose/90">
+        <p className="text-[0.65rem] uppercase tracking-[0.35em] text-rose/90">
           Tops
         </p>
         <h1 className="mt-5 text-center font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[0.95] tracking-tight text-primary">
