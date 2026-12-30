@@ -1,12 +1,17 @@
 'use client'
 
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ShoppingBag } from 'lucide-react'
+import { Menu, Search, ShoppingBag } from 'lucide-react'
 import { useStore } from '@/components/store'
 import { cn } from '@/lib/utils'
+import { SiteMenu } from '@/components/site-menu'
+import { SiteSearch } from '@/components/site-search'
 
 export function SiteNav() {
   const { view, navigate, cartCount, setCartOpen } = useStore()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const show = view !== 'landing'
 
   // 'closet' is the shop now — it's the sole browsing destination, and
@@ -15,6 +20,7 @@ export function SiteNav() {
   const shopActive = view === 'closet' || view === 'product'
 
   return (
+    <>
     <AnimatePresence>
       {show && (
         <motion.header
@@ -25,17 +31,34 @@ export function SiteNav() {
           className="fixed inset-x-0 top-0 z-[60]"
         >
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-noir via-noir/80 to-transparent" />
-          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
+          <nav className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
+            <div className="flex shrink-0 items-center">
+              <button
+                onClick={() => setMenuOpen(true)}
+                aria-label="Open menu"
+                className="flex items-center p-2.5 text-silver transition-colors hover:text-primary"
+              >
+                <Menu className="h-[18px] w-[18px]" strokeWidth={1.4} />
+              </button>
+              <button
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search"
+                className="flex items-center p-2.5 text-silver transition-colors hover:text-primary"
+              >
+                <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
+              </button>
+            </div>
+
             <button
               onClick={() => navigate('landing')}
-              className="group flex shrink-0 items-center gap-2"
+              className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
               aria-label="Return to the doors"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/wordmark-logo.webp"
                 alt="atelier.dollmoire"
-                className="h-9 w-auto transition-opacity group-hover:opacity-80 sm:h-10"
+                className="h-8 w-auto transition-opacity group-hover:opacity-80 sm:h-10"
               />
             </button>
 
@@ -75,5 +98,8 @@ export function SiteNav() {
         </motion.header>
       )}
     </AnimatePresence>
+    <SiteMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+    <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   )
 }
