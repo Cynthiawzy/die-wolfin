@@ -24,13 +24,13 @@ export function TopsView() {
         <p className="text-[0.65rem] uppercase tracking-[0.35em] text-rose/90">
           Tops
         </p>
-        <h1 className="mt-3 font-serif text-[clamp(2.5rem,6vw,4rem)] leading-[0.95] tracking-tight text-primary">
+        <h1 className="mt-5 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[0.95] tracking-tight text-primary">
           Coming soon
         </h1>
       </Reveal>
 
       <Reveal delay={0.1}>
-        <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
+        <p className="mt-10 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
           This category isn&apos;t live yet — check back soon for the next
           pieces.
         </p>
