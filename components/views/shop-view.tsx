@@ -21,7 +21,7 @@ export function ShopView() {
   const products = filterProducts(allProducts, filter)
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-28 pt-10 sm:px-8 sm:pt-14">
+    <div className="mx-auto max-w-7xl px-5 pb-28 pt-20 sm:px-8 sm:pt-24">
       {/* Header */}
       <Reveal>
         <h1 className="max-w-3xl font-serif text-[clamp(2.5rem,7vw,5rem)] leading-[0.92] tracking-tight text-primary">

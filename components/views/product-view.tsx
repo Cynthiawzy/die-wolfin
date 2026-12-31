@@ -111,7 +111,7 @@ export function ProductView() {
   };
 
   return (
-    <div className="dot-texture mx-auto max-w-7xl px-5 pb-28 pt-10 sm:px-8 sm:pt-14">
+    <div className="dot-texture mx-auto max-w-7xl px-5 pb-28 pt-20 sm:px-8 sm:pt-24">
       <Reveal>
         <button
           onClick={() => navigate("closet")}
