@@ -43,26 +43,26 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
             role="dialog"
             aria-label="Menu"
           >
-            <div className="flex items-center justify-end border-b border-border px-6 py-5">
+            <div className="flex items-center justify-end border-b border-border px-5 py-3.5">
               <button
                 onClick={onClose}
                 aria-label="Close menu"
                 className="text-silver transition-colors hover:text-rose"
               >
-                <X className="h-6 w-6" strokeWidth={1.2} />
+                <X className="h-5 w-5" strokeWidth={1.2} />
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col gap-0 px-6 pt-4">
+            <nav className="flex flex-1 flex-col gap-0 px-5">
               <button
                 onClick={() => {
                   onClose()
                   viewProduct('leather-jacket')
                 }}
                 data-cursor="hover"
-                className="group border-b border-border py-7 text-left"
+                className="group border-b border-border py-4 text-left"
               >
-                <span className="font-serif text-[clamp(1.5rem,5vw,2.25rem)] text-primary transition-colors group-hover:text-rose">
+                <span className="font-serif text-base text-primary transition-colors group-hover:text-rose">
                   Jacket and coats
                 </span>
               </button>
@@ -73,9 +73,9 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
                   navigate('tops')
                 }}
                 data-cursor="hover"
-                className="group border-b border-border py-7 text-left"
+                className="group border-b border-border py-4 text-left"
               >
-                <span className="font-serif text-[clamp(1.5rem,5vw,2.25rem)] text-primary transition-colors group-hover:text-rose">
+                <span className="font-serif text-base text-primary transition-colors group-hover:text-rose">
                   Tops
                 </span>
               </button>
