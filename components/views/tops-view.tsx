@@ -8,7 +8,7 @@ export function TopsView() {
   const { navigate } = useStore()
 
   return (
-    <div className="dot-texture mx-auto max-w-3xl px-5 pb-28 pt-28 sm:px-8 sm:pt-32">
+    <div className="dot-texture mx-auto max-w-3xl px-5 pb-28 pt-10 sm:px-8 sm:pt-14">
       <Reveal>
         <button
           onClick={() => navigate('closet')}
