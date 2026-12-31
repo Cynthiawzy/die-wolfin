@@ -20,25 +20,26 @@ export function TopsView() {
         </button>
       </Reveal>
 
-      <Reveal delay={0.05}>
-        <p className="text-[0.65rem] uppercase tracking-[0.35em] text-rose/90">
-          Tops
-        </p>
-      </Reveal>
+      {/* "Tops", "Coming soon", and the description are the three items in
+          one flex column with justify-between — that splits the leftover
+          vertical space into two gaps of exactly the same size, so "Coming
+          soon" reads as evenly centered between its neighbors rather than
+          sitting closer to one than the other. */}
+      <div className="flex min-h-[55vh] flex-col justify-between sm:min-h-[60vh]">
+        <Reveal delay={0.05}>
+          <p className="text-[0.65rem] uppercase tracking-[0.35em] text-rose/90">
+            Tops
+          </p>
+        </Reveal>
 
-      {/* "Coming soon" + its copy sit in their own vertically-centered
-          block, lowered toward the middle of the page rather than
-          following directly under the "Tops" label above — the client
-          wants this pair centered on the page, not the "Tops" eyebrow. */}
-      <div className="flex min-h-[50vh] flex-col items-center justify-center text-center sm:min-h-[55vh]">
         <Reveal delay={0.1}>
-          <h1 className="font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[0.95] tracking-tight text-primary">
+          <h1 className="text-center font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[0.95] tracking-tight text-primary">
             Coming soon
           </h1>
         </Reveal>
 
         <Reveal delay={0.15}>
-          <p className="mx-auto mt-10 max-w-md text-pretty text-sm leading-relaxed text-silver/80">
+          <p className="mx-auto max-w-md text-pretty text-center text-sm leading-relaxed text-silver/80">
             This category isn&apos;t live yet. Check back soon for the next
             pieces.
           </p>
