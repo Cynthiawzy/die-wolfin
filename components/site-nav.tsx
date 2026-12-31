@@ -22,6 +22,13 @@ export function SiteNav() {
   // the rest of the site already uses on noir.
   const onLightHero = view === 'closet'
 
+  // The site's usual hover pink (--rose) is itself light, so over the
+  // closet hero's pale wall it does the same disappearing-on-hover trick
+  // the base icon color did — worse, since hover is exactly when the
+  // icon needs to stay visible. A darker, deeper rose keeps the same
+  // accent family while actually reading against that light background.
+  const hoverClass = onLightHero ? 'hover:text-[#9c4a5e]' : 'hover:text-rose'
+
   return (
     <>
     <AnimatePresence>
@@ -45,8 +52,9 @@ export function SiteNav() {
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open menu"
                 className={cn(
-                  'flex items-center p-2 transition-colors hover:text-rose',
+                  'flex items-center p-2 transition-colors',
                   onLightHero ? 'text-accent-foreground' : 'text-silver',
+                  hoverClass,
                 )}
               >
                 <Menu className="h-4 w-4" strokeWidth={1.4} />
@@ -55,8 +63,9 @@ export function SiteNav() {
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
                 className={cn(
-                  'flex items-center p-2 transition-colors hover:text-rose',
+                  'flex items-center p-2 transition-colors',
                   onLightHero ? 'text-accent-foreground' : 'text-silver',
+                  hoverClass,
                 )}
               >
                 <Search className="h-4 w-4" strokeWidth={1.4} />
@@ -86,8 +95,9 @@ export function SiteNav() {
             <button
               onClick={() => setCartOpen(true)}
               className={cn(
-                'flex shrink-0 items-center p-2 transition-colors hover:text-rose',
+                'flex shrink-0 items-center p-2 transition-colors',
                 onLightHero ? 'text-accent-foreground' : 'text-silver',
+                hoverClass,
               )}
               aria-label={`Open bag, ${cartCount} items`}
             >
